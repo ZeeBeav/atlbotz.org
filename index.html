@@ -726,7 +726,7 @@ const tagOverlay=$('.hud-overlay');
 const tagLayer={far:$('.ly-far'),towers:$('.ly-towers'),fore:$('.ly-fore')};
 TAGS.forEach(t=>{
   const el=D.createElement('div');el.className='tag';el.dataset.k=t.k;el.innerHTML='<s></s><i></i><b class="tag-lab"></b><span></span>';
-  (lyTracks[t.layer]||tagOverlay||HUDS[t.layer]||HUDS.towers).appendChild(el);el.style.left=(t.nx*100).toFixed(3)+'%';el.style.top=(t.ny*100).toFixed(3)+'%';t.el=el;t.sp=el.querySelector('span');t.lab=el.querySelector('.tag-lab');
+  (($('.hud-track-'+t.layer))||tagOverlay||HUDS[t.layer]||HUDS.towers).appendChild(el);el.style.left=(t.nx*100).toFixed(3)+'%';el.style.top=(t.ny*100).toFixed(3)+'%';t.el=el;t.sp=el.querySelector('span');t.lab=el.querySelector('.tag-lab');
   const layer=tagLayer[t.layer];
   if(layer){const p=D.createElement('b');p.className='tag-probe';p.setAttribute('aria-hidden','true');p.style.cssText='position:absolute;left:'+(t.nx*100).toFixed(3)+'%;top:'+(t.ny*100).toFixed(3)+'%;width:0;height:0;pointer-events:none';layer.appendChild(p);t.probe=p;}
 });
