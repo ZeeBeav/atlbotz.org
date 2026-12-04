@@ -308,8 +308,11 @@ button{font:inherit}
  .h-cta,.h-cta .btn{width:100%}
  .pillars{grid-template-columns:1fr}.note{text-align:left}
  .tag span{font-size:8px;padding:5px 6px;letter-spacing:.1em}
- .tag span em{display:block;font-size:7px}
  .h2 sup{top:1em}
+}
+@media (max-width:1024px){
+ .tag span em{display:none!important}
+ .tag span{font-size:8px;padding:5px 6px;letter-spacing:.1em;gap:0}
 }
 @media (prefers-reduced-motion:reduce){
  .acodes b{animation:none!important;opacity:.1}
@@ -547,10 +550,10 @@ $$('.word-rev').forEach(wrapWords);
 const mqs=$$('.mq').map((el,i)=>{el.innerHTML=el.innerHTML.repeat(4);return{el,x:-200*i,dir:i%2?1:-1,w:1}});
 const measureMq=()=>mqs.forEach(m=>m.w=m.el.scrollWidth/2);
 
-const TAGS=[{k:'boa',t:'Bank of America Plaza',s:'BofA Plaza',c:'33.7708° N · 84.3861° W',l:52},{k:'westin',t:'Westin Peachtree Plaza',s:'Westin',c:'33.7594° N · 84.3886° W',l:84},{k:'p191',t:'191 Peachtree',s:'191 Peachtree',c:'33.7589° N · 84.3867° W',l:58},{k:'oac',t:'One Atlantic Center',s:'One Atlantic',c:'33.7869° N · 84.3872° W',l:104},{k:'wheel',t:'SkyView Atlanta',s:'SkyView',c:'33.7588° N · 84.3919° W',l:56},{k:'mbs',t:'Mercedes-Benz Stadium',s:'Benz Stadium',c:'33.7556° N · 84.4000° W',l:70}];
+const TAGS=[{k:'boa',t:'Bank of America Plaza',s:'BofA Plaza',c:'33.7708° N · 84.3861° W',l:52,lm:118,ph:1},{k:'westin',t:'Westin Peachtree Plaza',s:'Westin',c:'33.7594° N · 84.3886° W',l:84,lm:72,ph:1},{k:'p191',t:'191 Peachtree',s:'191 Peachtree',c:'33.7589° N · 84.3867° W',l:58,lm:42,ph:1},{k:'oac',t:'One Atlantic Center',s:'One Atlantic',c:'33.7869° N · 84.3872° W',l:104},{k:'wheel',t:'SkyView Atlanta',s:'SkyView',c:'33.7588° N · 84.3919° W',l:56},{k:'mbs',t:'Mercedes-Benz Stadium',s:'Benz Stadium',c:'33.7556° N · 84.4000° W',l:70}];
 const hud=$('.hud');
 TAGS.forEach(t=>{const el=D.createElement('div');el.className='tag';el.innerHTML='<s></s><i></i><span></span>';hud.appendChild(el);t.el=el;t.sp=el.querySelector('span')});
-const labelTags=()=>TAGS.forEach(t=>{t.sp.innerHTML=(MOB()?t.s:t.t)+'<em>'+t.c+'</em>';t.el.style.setProperty('--lift',(MOB()?t.l*.6:t.l)+'px')});
+const labelTags=()=>{const slim=vw<=1024,phone=MOB();TAGS.forEach(t=>{t.sp.innerHTML=(slim?t.s:t.t)+(slim?'':'<em>'+t.c+'</em>');t.el.style.setProperty('--lift',(phone?(t.lm||t.l):t.l)+'px')})};
 
 const revs=$$('[data-r]').map(el=>{const ln=el.dataset.r==='ln',sp=$$('.ln>span',el);return{el,ln,d:+(el.dataset.d||0),t0:null,done:false,sp,pil:el.classList.contains('pil'),kick:el.classList.contains('kick')}});
 $$('[data-r="ln"]').forEach(el=>{el.classList.add('htitle');const sec=el.closest('.sec'),b=sec&&sec.querySelector('.kick b'),num=b?(b.textContent||'').replace(/[()]/g,'').trim():'';if(num){const w=D.createElement('span');w.className='hwat';w.setAttribute('aria-hidden','true');w.textContent=num;el.insertBefore(w,el.firstChild)}const sw=D.createElement('span');sw.className='hsweep';sw.setAttribute('aria-hidden','true');el.appendChild(sw);const gl=D.createElement('span');gl.className='hglow';gl.setAttribute('aria-hidden','true');el.appendChild(gl);const hl=D.createElement('div');hl.className='hline';hl.setAttribute('aria-hidden','true');const hd=D.createElement('p');hd.className='hdata mono';hd.setAttribute('aria-hidden','true');hd.dataset.c=(num?num+'  ·  ':'')+'ATL  ·  404  ·  ONLINE';hd.textContent=hd.dataset.c;el.after(hd);hd.before(hl)});
@@ -661,7 +664,10 @@ layout();
 
 function placeTags(k){
   if(!world)return;
-  TAGS.forEach(t=>{const p=world.project(t.k);const o=k*(p.vis?1:0);t.el.style.opacity=o;t.el.style.transform=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`;t.el.classList.toggle('l',p.x>vw*.62)})
+  const phone=MOB();
+  TAGS.forEach(t=>{const p=world.project(t.k);const allow=!phone||t.ph;const o=k*(p.vis&&allow?1:0);t.el.style.opacity=o;t.el.style.visibility=allow?'':'hidden';t.el.style.transform=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`;t.el.classList.toggle('l',p.x>vw*.62)});
+  const vis=TAGS.filter(t=>+t.el.style.opacity>0.08);
+  for(let n=0;n<8;n++){let moved=false;for(let i=0;i<vis.length;i++)for(let j=i+1;j<vis.length;j++){const a=vis[i].sp.getBoundingClientRect(),b=vis[j].sp.getBoundingClientRect();if(a.right<b.left+4||b.right<a.left+4||a.bottom<b.top+4||b.bottom<a.top+4)continue;const raise=a.top<=b.top?vis[i]:vis[j];const cur=parseFloat(raise.el.style.getPropertyValue('--lift'))||40;const ov=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);raise.el.style.setProperty('--lift',Math.min(168,cur+ov+10)+'px');moved=true}if(!moved)break}
 }
 
 let heroS=0,lastY=scrollY,vel=0,grainK=-1;
