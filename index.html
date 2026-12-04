@@ -321,6 +321,7 @@ button{font:inherit}
 .close h2{font:800 clamp(44px,8vw,120px)/.88 var(--f-d);letter-spacing:-.055em;margin:0 0 22px;text-shadow:0 2px 24px rgba(6,6,9,.75)}
 .close h2 em{font-style:normal;color:var(--peach);text-shadow:0 0 50px rgba(255,138,91,.45)}
 .close .kick{color:#fff8ef}
+.close-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
 .grain{position:fixed;inset:-120px;z-index:90;pointer-events:none;background-image:var(--noise);background-size:170px;opacity:.06}
 .still .nav,.still .h-a,.still .h-b,.still .hud,.still .prog,.still .shade,.still .cur,.still .grain,.still .atoz{display:none!important}
 .js [data-r]:not([data-r="ln"]){opacity:0;transform:translateY(52px)}
@@ -337,6 +338,7 @@ button{font:inherit}
  .lede{font-size:15px;line-height:1.34;max-width:none}
  .h-meta{font-size:clamp(12px,3.3vw,15px);font-weight:700;letter-spacing:.04em;gap:6px;white-space:normal;padding:6px 8px}
  .h-cta,.h-cta .btn{width:100%}
+ .close-cta,.close-cta .btn{width:100%}
  .pillars{grid-template-columns:1fr}.note{text-align:left}
  .tag span{font-size:8px;padding:5px 6px;letter-spacing:.1em}
  .h2 sup{top:1em}
@@ -586,7 +588,10 @@ button{font:inherit}
   <div class="close-inner">
     <p class="kick mono"><b>(03)</b> The 404</p>
     <h2>See you in the <em>404.</em></h2>
-    <a class="btn" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+    <div class="close-cta">
+      <a class="btn" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+      <a class="btn alt" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+    </div>
   </div>
 </section>
 </main>
@@ -618,7 +623,7 @@ D.addEventListener('click',e=>{
   if(!a||typeof gtag!=='function')return;
   const lab=(a.textContent||'').replace(/\s+/g,' ');
   if(/RSVP on Luma/.test(lab))gtag('event','rsvp_click',{transport_type:'beacon'});
-  // else if(/Join the Discord/.test(lab))gtag('event','discord_click',{transport_type:'beacon'});
+  else if(/Join the Discord/.test(lab))gtag('event','discord_click',{transport_type:'beacon'});
 },true);
 window.__damp=damp;window.__eio=eio;window.__clamp=clamp;window.__rnd=rnd;window.__CAP=CAP;
 if(STILL)H.classList.add('still');
