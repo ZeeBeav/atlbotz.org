@@ -68,6 +68,7 @@ button{font:inherit}
 @keyframes acFlick{0%,100%{opacity:var(--a,.12)}45%{opacity:calc(var(--a,.12)*1.45)}72%{opacity:calc(var(--a,.12)*.5)}}
 .shade{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(0deg,rgba(6,6,9,1) 0%,rgba(6,6,9,.9) 7%,rgba(6,6,9,.62) 24%,rgba(6,6,9,0) 50%),linear-gradient(180deg,rgba(6,6,9,.6) 0%,rgba(6,6,9,0) 15%),radial-gradient(ellipse 58% 46% at 14% 16%,rgba(6,6,9,.48),transparent 72%)}
 .hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+.hud-overlay{position:absolute;inset:0;z-index:8;pointer-events:none}
 .tag{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity;z-index:2}
 .tag i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 16px var(--teal),0 0 5px #fff;opacity:.95;pointer-events:auto;cursor:pointer;animation:tagPulse 2.1s ease-in-out infinite}
 .tag i::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(42,240,207,.55)}
@@ -466,7 +467,7 @@ button{font:inherit}
       <p class="sb"><span>Built in the <em>404</em>.</span></p>
     </div>
     <div class="h-a">
-      <div class="h-meta mono"><span class="live">Atlanta's AI &amp; bot crew</span><span class="hide-s">N°001 — Est. 2026</span><span>Area code 404</span></div>
+      <!-- <div class="h-meta mono"><span class="live">Atlanta's AI &amp; bot crew</span><span class="hide-s">N°001 — Est. 2026</span><span>Area code 404</span></div> -->
       <h1 class="mark-h"><span class="sr">AtlBotZ</span><span class="mark" aria-hidden="true">AtlBotZ</span></h1>
       <div class="h-row">
         <div class="lede"><p>Whether you're a newbie or a pro, AI is moving faster than ever. AtlBotZ.org is Atlanta's crew for people who <em>build their own AI bots and agents</em>: personal assistants that actually do stuff, like answer your email, run your calendar, watch your servers or edit your videos.</p><p>Every other week we hop online for a show-and-tell to stay in tune with what's new, shaping and moving in the industry. No lectures, no sales pitches, and no coding required. Come for the tips and tricks, err… hacks, but stay for the fellowship.</p></div>
@@ -478,6 +479,7 @@ button{font:inherit}
       </div>
     </div>
     <div class="prog mono" aria-hidden="true"><span class="v">ATL — 404</span><span class="track"><b></b></span><span class="pv">000</span></div>
+    <div class="hud hud-overlay" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -671,14 +673,22 @@ const mqs=$$('.mq').map((el,i)=>{el.innerHTML=el.innerHTML.repeat(4);return{el,x
 const measureMq=()=>mqs.forEach(m=>m.w=m.el.scrollWidth/2);
 
 const TAGS=[
-  {k:'marriott',t:'Marriott Marquis',s:'Marquis',c:'John Portman, 1985 — the soaring atrium',l:56,lm:64,ph:1,nx:0.1574,ny:0.1998,layer:'far'},
-  {k:'truist',t:'Truist Plaza',s:'Truist Plaza',c:'871 ft · 1992 — the stepped crown',l:68,lm:80,ph:1,nx:0.3449,ny:0.1424,layer:'far'},
-  {k:'westin',t:'Westin Peachtree Plaza',s:'Westin',c:'73-story glass cylinder, 1976, John Portman',l:64,lm:80,ph:1,nx:0.41,ny:0.2101,layer:'towers'},
-  {k:'boa',t:'Bank of America Plaza',s:'BofA Plaza',c:'1,023 ft — tallest in the Southeast, 1992',l:72,lm:96,ph:1,nx:0.8225,ny:0.0885,layer:'towers'},
-  {k:'connector',t:'Downtown Connector',s:'I-75 / I-85',c:'I-75 and I-85 together through downtown',l:52,lm:60,ph:1,nx:0.48,ny:0.62,layer:'fore'}
+  {k:'equitable',t:'Equitable Building',s:'Equitable',c:'100 Peachtree, 1968 — the city\'s first modern office tower',l:56,lm:64,ph:1,nx:0.128,ny:0.36,layer:'far'},
+  {k:'peachtree191',t:'191 Peachtree Tower',s:'191 Peachtree',c:'Philip Johnson, 1992 — downtown\'s floodlit white tower',l:60,lm:72,ph:1,nx:0.175,ny:0.28,layer:'far'},
+  {k:'truist',t:'Truist Plaza',s:'Truist Plaza',c:'871 ft · 1992 — the stepped crown',l:68,lm:80,ph:1,nx:0.345,ny:0.25,layer:'far'},
+  {k:'westin',t:'Westin Peachtree Plaza',s:'Westin',c:'73-story glass cylinder, 1976, John Portman',l:64,lm:80,ph:1,nx:0.41,ny:0.28,layer:'towers'},
+  {k:'boa',t:'Bank of America Plaza',s:'BofA Plaza',c:'1,023 ft — tallest in the Southeast, 1992',l:72,lm:96,ph:1,nx:0.822,ny:0.22,layer:'towers'},
+  {k:'connector',t:'Downtown Connector',s:'I-75 / I-85',c:'I-75 and I-85 together through downtown',l:52,lm:60,ph:1,nx:0.64,ny:0.76,layer:'fore'}
 ];
 const HUDS={far:$('.hud-far'),towers:$('.hud-towers')||$('.hud'),fore:$('.hud-fore')};
-TAGS.forEach(t=>{const el=D.createElement('div');el.className='tag';el.dataset.k=t.k;el.innerHTML='<s></s><i></i><span></span>';(HUDS[t.layer]||HUDS.towers).appendChild(el);t.el=el;t.sp=el.querySelector('span')});
+const tagOverlay=$('.hud-overlay');
+const tagLayer={far:$('.ly-far'),towers:$('.ly-towers'),fore:$('.ly-fore')};
+TAGS.forEach(t=>{
+  const el=D.createElement('div');el.className='tag';el.dataset.k=t.k;el.innerHTML='<s></s><i></i><span></span>';
+  (tagOverlay||HUDS[t.layer]||HUDS.towers).appendChild(el);t.el=el;t.sp=el.querySelector('span');
+  const layer=tagLayer[t.layer];
+  if(layer){const p=D.createElement('b');p.className='tag-probe';p.setAttribute('aria-hidden','true');p.style.cssText='position:absolute;left:'+(t.nx*100).toFixed(3)+'%;top:'+(t.ny*100).toFixed(3)+'%;width:0;height:0;pointer-events:none';layer.appendChild(p);t.probe=p;}
+});
 let hotTag=null;
 const labelTags=()=>{const slim=vw<=1024,phone=MOB();TAGS.forEach(t=>{t.sp.innerHTML=(slim?t.s:t.t)+((slim&&hotTag!==t.k)?'':'<em>'+t.c+'</em>');t.el.style.setProperty('--lift',(phone?(t.lm||t.l):t.l)+'px')})};
 let hoverLock=false;window.__hoverTag=k=>{hotTag=k||null;hoverLock=!!k;labelTags();TAGS.forEach(t=>t.el.classList.toggle('on',hotTag===t.k))};
@@ -808,11 +818,12 @@ layout();
 
 function placeTags(k,overHero){
   const fade=1-ss(1800,3200,Math.abs(vel));
-  const typ=[...document.querySelectorAll('.atoz-txt,.atoz .az,.atoz-to,.h-meta,.mark,.lede,.h-b .kick,nav a,nav .logo')].filter(el=>+getComputedStyle(el).opacity>0.2).map(el=>el.getBoundingClientRect());
+  const typ=[...document.querySelectorAll('.atoz-txt,.atoz .az,.atoz-to,.mark,.lede,.h-b .kick,nav a,nav .logo')].filter(el=>+getComputedStyle(el).opacity>0.2).map(el=>el.getBoundingClientRect());
   const hit=(a,b,p)=>!(a.right+p<b.left||b.right+p<a.left||a.bottom+p<b.top||b.bottom+p<a.top);
   const want=k*fade>0.02&&(overHero||!!hotTag||hoverLock||MOB());
   if(FINE&&!MOB()&&want&&!hoverLock){let best=null,bd=150;TAGS.forEach(t=>{const r=t.el.getBoundingClientRect();const d=Math.hypot(mx-(r.left),my-(r.top));if(d<bd){bd=d;best=t.k}});if(best!==hotTag){hotTag=best;labelTags()}}
-  TAGS.forEach(t=>{const on=hotTag===t.k;const o=want?(on?1:0.9):0;t.el.style.left=(t.nx*100).toFixed(3)+'%';t.el.style.top=(t.ny*100).toFixed(3)+'%';t.el.style.opacity=o;t.el.style.visibility=o>0.02?'':'hidden';t.el.classList.toggle('l',t.nx>0.62);t.el.classList.toggle('on',on);t.el.classList.remove('dn','shy');t.el.style.setProperty('--lift',(MOB()?(t.lm||t.l):t.l)+'px')});
+  const st=stage?stage.getBoundingClientRect():null;
+  TAGS.forEach(t=>{const on=hotTag===t.k;const o=want?(on?1:0.9):0;let vx=t.nx,px=0,py=0;if(t.probe&&st){const r=t.probe.getBoundingClientRect();px=r.left-st.left;py=r.top-st.top;vx=st.width?px/st.width:t.nx;t.el.style.left=px.toFixed(1)+'px';t.el.style.top=py.toFixed(1)+'px'}else{t.el.style.left=(t.nx*100).toFixed(3)+'%';t.el.style.top=(t.ny*100).toFixed(3)+'%'}t.el.style.opacity=o;t.el.style.visibility=o>0.02?'':'hidden';t.el.classList.toggle('l',vx>0.62);t.el.classList.toggle('on',on);t.el.classList.remove('dn','shy');t.el.style.setProperty('--lift',(MOB()?(t.lm||t.l):t.l)+'px')});
   TAGS.forEach(t=>{if(+t.el.style.opacity<=0.02)return;const r=t.el.getBoundingClientRect();if(r.left<-20||r.left>innerWidth+20||r.top>innerHeight+20||r.top<-40){t.el.style.opacity=0;t.el.style.visibility='hidden'}});
   TAGS.forEach(t=>{if(+t.el.style.opacity<=0.02)return;const r=t.el.getBoundingClientRect(),sp=t.sp.getBoundingClientRect();if(sp.top<72||r.top<240||t.ny>0.5)t.el.classList.add('dn')});
   const vis=()=>TAGS.filter(t=>+t.el.style.opacity>0.08);
