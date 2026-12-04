@@ -60,7 +60,7 @@ button{font:inherit}
 .tag.l span{left:auto;right:10px}
 .tag span{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.tag.l span{align-items:flex-end}.tag span em{font-style:normal;color:var(--teal);margin:0;letter-spacing:.1em;font-size:9px}
 .h-a{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,4.5vh,48px);z-index:3;will-change:transform,opacity}
-.h-meta{display:flex;justify-content:space-between;gap:12px;color:var(--dim);margin-bottom:clamp(8px,1.4vh,16px)}
+.h-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#f4efe8;margin-bottom:clamp(8px,1.4vh,16px);font-size:clamp(12px,3.1vw,14px);font-weight:700;letter-spacing:.12em;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 16px rgba(6,6,9,.85),0 0 2px #000}
 .atoz{position:absolute;left:var(--pad);right:calc(var(--pad) + 48px);top:clamp(86px,12vh,132px);z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,1.1vw,16px) clamp(12px,1.6vw,22px);pointer-events:none;opacity:0;will-change:opacity,transform}
 .atoz-txt{font:600 clamp(14px,1.35vw,22px)/1.2 var(--f-b);color:var(--ink);letter-spacing:.01em}
 .atoz-az{display:inline-flex;align-items:center;gap:clamp(8px,1.1vw,16px);flex:0 0 auto}
@@ -130,7 +130,8 @@ button{font:inherit}
 .mission{margin:0 0 18px;font:800 clamp(40px,6.6vw,112px)/.88 var(--f-d);letter-spacing:-.05em;max-width:14em}
 .mission em{font-style:normal;color:var(--peach)}
 .mission-sub{margin:0 0 clamp(24px,3vw,40px);font:600 clamp(18px,2.1vw,30px)/1.3 var(--f-b);color:var(--teal);max-width:28ch;text-shadow:0 0 28px rgba(42,240,207,.25)}
-.graf{margin:0 0 clamp(48px,6vw,84px);font:400 clamp(16px,1.55vw,20px)/1.55 var(--f-b);color:var(--dim);max-width:52ch}
+.graf{margin:0 0 clamp(48px,6vw,84px);font:400 clamp(16px,1.55vw,20px)/1.55 var(--f-b);color:rgba(244,239,232,.95);max-width:52ch}
+.word-rev .w{opacity:.52}
 .exist{margin:-clamp(24px,3.5vw,52px) 0 clamp(48px,6vw,84px);max-width:52ch}
 .exist .kick{margin-bottom:10px}
 .exist p{margin:0;font:400 clamp(16px,1.55vw,20px)/1.55 var(--f-b);color:var(--ink)}
@@ -138,12 +139,12 @@ button{font:inherit}
 .blk .kick{margin-bottom:18px}
 .who{display:flex;flex-wrap:wrap;gap:10px}
 .who span{font:500 11px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.03)}
-.who-note{margin:16px 0 0;font:400 clamp(15px,1.4vw,18px)/1.45 var(--f-b);color:var(--dim);max-width:44ch}
+.who-note{margin:16px 0 0;font:400 clamp(15px,1.4vw,18px)/1.45 var(--f-b);color:rgba(244,239,232,.86);max-width:44ch}
 .friends{margin:0;font:400 clamp(16px,1.5vw,20px)/1.5 var(--f-b);color:var(--dim);max-width:52ch}
 .does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .does article{padding:20px 0 0;border-top:1px solid var(--line)}
 .does h3{margin:0 0 8px;font:700 clamp(22px,2.1vw,32px)/1.05 var(--f-d);letter-spacing:-.03em}
-.does p{margin:0;color:var(--dim);max-width:36ch}
+.does p{margin:0;color:rgba(244,239,232,.86);max-width:36ch}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px) clamp(20px,3vw,40px);margin:0;padding:0;list-style:none}
 .why li{color:var(--dim);padding-top:14px;border-top:1px solid var(--line);font:400 16px/1.45 var(--f-b)}
 .why li strong{display:block;color:var(--ink);font:700 18px/1.2 var(--f-d);letter-spacing:-.03em;margin-bottom:6px}
@@ -258,6 +259,7 @@ button{font:inherit}
  .atoz-txt{font-size:14px;line-height:1.25}
  .atoz-to{font-size:14px}
  .h-row{grid-template-columns:1fr}.hide-s{display:none!important}.cue,.prog{display:none}
+ .h-meta{font-size:12px;font-weight:700;letter-spacing:.07em;gap:8px;white-space:nowrap}
  .h-cta,.h-cta .btn{width:100%}
  .pillars{grid-template-columns:1fr}.note{text-align:left}
  .tag span{font-size:8px;padding:5px 6px;letter-spacing:.1em}
@@ -306,7 +308,7 @@ button{font:inherit}
       <div class="h-meta mono"><span class="live">Atlanta's AI &amp; bot crew</span><span class="hide-s">N°001 — Est. 2026</span><span>Area code 404</span></div>
       <h1 class="mark-h"><span class="sr">AtlBotZ</span><span class="mark" aria-hidden="true">AtlBotZ</span></h1>
       <div class="h-row">
-        <p class="lede">We're Atlanta's crew of people who <em>run and build personal AI bots and agents</em> — and the folks who can't stop tinkering. Intros, demos, good company.</p>
+        <p class="lede">We're Atlanta's crew of people who <em>run and build personal AI bots and agents</em>. Come for fellowship, tips &amp; tricks… err, hacks.</p>
         <div class="h-cta">
           <a class="btn mag" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
           <span class="cue mono"><b></b>Scroll</span>
@@ -367,7 +369,7 @@ button{font:inherit}
 <section class="sec expect-sec" id="show">
   <p class="kick mono" data-r><b>(02)</b> The first gathering</p>
   <h2 class="h2" data-r="ln"><span class="ln"><span>The Discord</span></span><span class="ln"><span>Show &amp; Tell</span></span></h2>
-  <p class="note mono" data-r>Every other week. Date TBA. Online, on Discord.</p>
+  <p class="note mono" data-r>Every other week. Mon, Dec 21 · 5:30–6:30 PM ET · Online on Discord.</p>
   <div class="expect neon grainy" data-r>
     <h3>What to expect</h3>
     <p>Drop in on Discord. Camera on or off — doesn't matter. Show what you're building, or just lurk. Short demos, questions, laughs. Staying safe behind our keyboards, like we obviously love to be. We'll holler when the first one is on the books.</p>
@@ -545,7 +547,7 @@ function tick(dt){
     const T=clock-o.t0-o.d;
     if(o.ln){o.sp.forEach((s,i)=>{const k=eo(clamp((T-i*.22)/2.3));s.style.transform=`translate3d(0,${(1-k)*106}%,0) rotate(${(1-k)*4}deg)`});if(T>4)o.done=true}
     else{const k=eo(clamp(T/2.2));o.el.style.opacity=k;o.el.style.transform=k>=1?'none':`translate3d(0,${(1-k)*44}px,0)`;if(o.pil)o.el.style.setProperty('--lw',k*100+'%');if(k>=1)o.done=true}}
-  {if(man){const r=man.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=STATIC?1:clamp((vh*.62-r.top)/(r.height+vh*1.05));const n=p*words.length;words.forEach((w,i)=>w.style.opacity=.13+.87*clamp(n-i))}}}
+  {if(man){const mid=vh*.5,maxY=Math.max(1,Math.max(D.body.scrollHeight,H.scrollHeight)-vh),atEnd=scrollY>=maxY-2;words.forEach(w=>{if(RM||STATIC){w.style.opacity=1;return}const wr=w.getBoundingClientRect();let t=clamp((mid-wr.top)/Math.max(24,wr.height));if(atEnd)t=1;w.style.opacity=.52+.48*t})}}
   if(!RM){const sp=12+Math.min(Math.abs(vel)*.1,90),dir=vel<-2?-1:1;mqs.forEach(m=>{m.x+=m.dir*dir*sp*dt;if(m.x<-m.w)m.x+=m.w;if(m.x>0)m.x-=m.w;m.el.style.transform=`translate3d(${m.x.toFixed(2)}px,0,0)`})}
   for(const c of cards){const r=c.el.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const ins=pin&&FINE&&mx>=r.left&&mx<=r.right&&my>=r.top&&my<=r.bottom;const px=(mx-r.left)/r.width,py=(my-r.top)/r.height;
     c.rx=damp(c.rx,ins?(.5-py)*13:0,7,dt);c.ry=damp(c.ry,ins?(px-.5)*15:0,7,dt);c.hv=damp(c.hv,ins?1:0,6,dt);c.dr=damp(c.dr,ins?1:.32,3.2,dt);if(ins){c.mx=px;c.my=py}
