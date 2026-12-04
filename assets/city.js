@@ -80,6 +80,25 @@ float star=step(.9965,st)*smoothstep(.5,.0,length(fract(sp)-.5))*smoothstep(.08,
 c+=vec3(.9,.9,1.)*star*.9;gl_FragColor=vec4(c,1.);}`}));
   scene.add(sky);anim.push(t=>sky.material.uniforms.uT.value=t);
 
+  /* live Atlanta skyline footage (graded loop). Source/license: comment in index.html */
+  const skyMat=new THREE.ShaderMaterial({
+    uniforms:{uMap:{value:null},uOn:{value:0}},
+    vertexShader:`varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader:`uniform sampler2D uMap;uniform float uOn;varying vec2 vU;varying vec3 vW;${FOGF}
+void main(){if(uOn<.5){gl_FragColor=vec4(${FOGC},1.);return;}
+vec3 c=texture2D(uMap,vU).rgb;
+c*=vec3(1.06,.97,1.05);
+c=mix(c,vec3(.32,.12,.08),.08);
+float edge=smoothstep(0.,.05,vU.x)*smoothstep(1.,.95,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.88,vU.y);
+c*=.58+.42*edge;
+gl_FragColor=vec4(fogit(c,vW),1.);}`});
+  const skyBack=new THREE.Mesh(new THREE.PlaneGeometry(720,405),skyMat);
+  skyBack.position.set(0,20,-120);scene.add(skyBack);
+  const setSkyMap=tex=>{if(!tex)return;tex.colorSpace=THREE.SRGBColorSpace;tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=false;skyMat.uniforms.uMap.value=tex;skyMat.uniforms.uOn.value=1};
+  try{setSkyMap(await new THREE.TextureLoader().loadAsync('assets/skyline-poster.jpg'))}catch(e){}
+  if(opt.video){const bind=()=>{const vt=new THREE.VideoTexture(opt.video);vt.colorSpace=THREE.SRGBColorSpace;vt.minFilter=THREE.LinearFilter;vt.magFilter=THREE.LinearFilter;vt.generateMipmaps=false;setSkyMap(vt)};if(opt.video.readyState>=2)bind();else opt.video.addEventListener('loadeddata',bind,{once:true})}
+
+
   /* ground + street glow */
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.ShaderMaterial({uniforms:{uT:{value:0}},
     vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,

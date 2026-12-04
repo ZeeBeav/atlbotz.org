@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9D25W1M67V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9D25W1M67V');</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 :root{--bg:#060609;--ink:#f4efe8;--dim:rgba(244,239,232,.6);--mute:rgba(244,239,232,.36);--line:rgba(244,239,232,.11);--peach:#ff8a5b;--peach-hi:#ffb48f;--teal:#2af0cf;--f-d:'Syne',system-ui,sans-serif;--f-b:'Space Grotesk',system-ui,sans-serif;--f-m:'JetBrains Mono',ui-monospace,monospace;--pad:clamp(18px,4vw,64px);--ease:cubic-bezier(.16,1,.3,1)}
@@ -48,8 +50,16 @@ button{font:inherit}
 .hero{position:relative;height:340vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#07060c}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fallback{position:absolute;inset:0;background:#07060c url(assets/hero-still.jpg) 50% 40%/cover no-repeat;display:none}
-.no-gl .fallback{display:block}.no-gl #gl{display:none}
+.fallback{position:absolute;inset:0;background:#07060c url(assets/skyline-poster.jpg) 50% 42%/cover no-repeat;display:none}
+.no-gl .fallback{display:block}.no-gl #gl{display:none}.no-gl .sky-vid{display:none}
+.sky-vid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.acodes{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.acodes b{position:absolute;margin:0;font:500 clamp(26px,4vw,68px)/1 var(--f-m);letter-spacing:.16em;color:rgba(244,239,232,.11);white-space:nowrap;will-change:transform,opacity;animation:acDrift var(--d,30s) linear infinite alternate,acFlick var(--f,6s) ease-in-out infinite;animation-delay:var(--del,0s)}
+.acodes b.t{color:rgba(42,240,207,.11)}
+.acodes b.p{color:rgba(255,138,91,.13)}
+.acodes b.o{color:transparent;-webkit-text-stroke:1px rgba(244,239,232,.1)}
+@keyframes acDrift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--x,14px),var(--y,-22px),0)}}
+@keyframes acFlick{0%,100%{opacity:var(--a,.12)}45%{opacity:calc(var(--a,.12)*1.45)}72%{opacity:calc(var(--a,.12)*.5)}}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,6,9,1) 0%,rgba(6,6,9,.9) 7%,rgba(6,6,9,.62) 24%,rgba(6,6,9,0) 50%),linear-gradient(180deg,rgba(6,6,9,.6) 0%,rgba(6,6,9,0) 15%)}
 .hud{position:absolute;inset:0;pointer-events:none;z-index:2}
 .tag{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
@@ -90,7 +100,7 @@ button{font:inherit}
 .cue b::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--peach);animation:cue 3.2s var(--ease) infinite}
 @keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
 .h-b{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,7vh,84px);z-index:3;pointer-events:none}
-.h-b .mono{color:var(--teal);margin:0 0 18px;opacity:0}
+.h-b p.kick.mono{margin:0 0 18px;opacity:0;white-space:nowrap;max-width:100%;font:500 clamp(11px,1.15vw,15px)/1.15 var(--f-m);letter-spacing:.12em}
 .sb{margin:0;font:700 clamp(38px,6.4vw,108px)/.98 var(--f-d);letter-spacing:-.045em;overflow:hidden;padding-bottom:.05em}
 .sb span{display:block;transform:translateY(110%)}
 .sb em{font-style:normal;color:var(--peach);text-shadow:0 0 50px rgba(255,138,91,.45)}
@@ -287,6 +297,7 @@ button{font:inherit}
 .js [data-r="ln"] .ln>span{transform:translate3d(0,105%,0)}
 @media (max-width:900px){.cards{grid-template-columns:1fr}.cards>*,.cards>:nth-child(4),.cards>:nth-child(5){grid-column:auto}.card{min-height:330px}.jgrid{grid-template-columns:1fr}.tbox{grid-template-columns:1fr}.does,.why{grid-template-columns:1fr}}
 @media (max-width:760px){
+ .h-b p.kick.mono{font:500 clamp(8px,2.15vw,10px)/1.15 var(--f-m);letter-spacing:.04em;gap:8px}.h-b .kick::before{width:22px}
  .nav-links{display:none}.nav{padding:12px var(--pad)}
  .atoz{top:76px;right:var(--pad);flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:4px}
  .atoz .az{font-size:56px}
@@ -301,6 +312,7 @@ button{font:inherit}
  .h2 sup{top:1em}
 }
 @media (prefers-reduced-motion:reduce){
+ .acodes b{animation:none!important;opacity:.1}
  .hero{height:100vh;height:100svh}.h-b,.hud,.prog,.intro{display:none!important}
  .cue b::after,.caret,.spin{animation:none}
  .js [data-r]:not([data-r="ln"]),.js [data-r="ln"] .ln>span,.js [data-r="ln"] .lch{opacity:1!important;transform:none!important}
@@ -335,13 +347,29 @@ button{font:inherit}
 <main>
 <section class="hero" id="top" aria-label="AtlBotZ">
   <div class="stage">
+    <!-- Live skyline loop: "Night Drive Through Downtown Atlanta Skyline" by Matthew Riley
+         https://www.pexels.com/video/night-drive-through-downtown-atlanta-skyline-33479365/
+         Pexels License (free for commercial use, attribution not required): https://www.pexels.com/license/ -->
+    <video id="skyVid" class="sky-vid" muted loop playsinline preload="none" poster="assets/skyline-poster.jpg" aria-hidden="true"></video>
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="fallback" aria-hidden="true"></div>
+    <div class="acodes" aria-hidden="true">
+      <b class="p" style="left:6%;top:16%;--d:32s;--f:6.2s;--a:.13;--x:18px;--y:-24px;--del:-4s">404</b>
+      <b class="t" style="right:8%;top:11%;--d:38s;--f:7.1s;--a:.11;--x:-16px;--y:20px;--del:-8s">470</b>
+      <b class="o" style="left:5%;top:44%;--d:26s;--f:5.4s;--a:.1;--x:12px;--y:-18px;--del:-2s">678</b>
+      <b class="p" style="right:6%;top:36%;--d:34s;--f:8s;--a:.12;--x:-22px;--y:-14px;--del:-11s">770</b>
+      <b class="t" style="left:24%;top:7%;--d:40s;--f:6.6s;--a:.1;--x:14px;--y:16px;--del:-6s">943</b>
+      <b class="o" style="right:16%;top:52%;--d:29s;--f:5.8s;--a:.09;--x:-12px;--y:-22px;--del:-9s">404</b>
+      <b class="p" style="left:38%;top:22%;--d:36s;--f:7.4s;--a:.08;--x:8px;--y:-12px;--del:-3s">678</b>
+      <b class="t" style="right:28%;top:20%;--d:31s;--f:6.8s;--a:.08;--x:-10px;--y:14px;--del:-13s">770</b>
+      <b class="o" style="left:10%;top:28%;--d:42s;--f:8.2s;--a:.08;--x:16px;--y:10px;--del:-7s">470</b>
+      <b class="p" style="right:4%;top:64%;--d:33s;--f:5.6s;--a:.07;--x:-14px;--y:-16px;--del:-5s">943</b>
+    </div>
     <div class="shade"></div>
     <div class="hud" aria-hidden="true"></div>
     <p class="atoz"><span class="atoz-txt">Covering the AI space from</span><span class="atoz-az" role="img" aria-label="A to Z"><canvas class="atoz-cv" aria-hidden="true"></canvas><span class="az a" aria-hidden="true">A</span><span class="atoz-to" aria-hidden="true"><svg viewBox="0 0 64 28" aria-hidden="true"><defs><linearGradient id="tildeG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a5b"/><stop offset="1" stop-color="#2af0cf"/></linearGradient></defs><path d="M4 19C13 6 21 6 32 14S51 22 60 9" fill="none" stroke="url(#tildeG)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="az z" aria-hidden="true">Z</span></span></p>
     <div class="h-b" aria-hidden="true">
-      <p class="mono">(00) — Where we're at</p>
+      <p class="kick mono"><b>(00)</b> Atlanta · metro-wide · online</p>
       <p class="sb"><span>Online.</span></p>
       <p class="sb"><span>Every other week.</span></p>
       <p class="sb"><span>Built in the <em>404</em>.</span></p>
@@ -471,6 +499,8 @@ button{font:inherit}
 const D=document,H=D.documentElement,Q=new URLSearchParams(location.search);
 const CAP=Q.has('capture'),STILL=Q.has('still'),NOGL=Q.has('nogl');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SAVE=!!(navigator.connection&&navigator.connection.saveData);
+const LIVE=!RM&&!STILL&&!SAVE;
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const $=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,damp=(a,b,l,dt)=>lerp(a,b,1-Math.exp(-l*dt));
@@ -479,6 +509,14 @@ let sd=9;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 let clock=0,vw=innerWidth,vh=innerHeight,REVEAL_ALL=false,STATIC=false;
 const timers=[];const after=(s,f)=>timers.push({t:clock+s,f});
 const MOB=()=>vw<760;
+
+D.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a');
+  if(!a||typeof gtag!=='function')return;
+  const lab=(a.textContent||'').replace(/\s+/g,' ');
+  if(/RSVP on Luma/.test(lab))gtag('event','rsvp_click',{transport_type:'beacon'});
+  else if(/Join the Discord/.test(lab))gtag('event','discord_click',{transport_type:'beacon'});
+},true);
 window.__damp=damp;window.__eio=eio;window.__clamp=clamp;window.__rnd=rnd;window.__CAP=CAP;
 if(STILL)H.classList.add('still');
 if(FINE&&!RM)H.classList.add('cur-on');
@@ -583,17 +621,34 @@ if(introDone)intro.remove();
 
 let world=null,worldReady=false;
 const canvas=$('#gl');
+const skyVid=$('#skyVid');
+function armSky(){
+  if(!LIVE||!skyVid||skyVid.src)return;
+  const w=innerWidth<760?720:1280;
+  const ok=skyVid.canPlayType('video/webm; codecs=vp9')||skyVid.canPlayType('video/webm; codecs="vp9"')||skyVid.canPlayType('video/webm');
+  skyVid.src=`assets/skyline-${w}.${ok?'webm':'mp4'}`;
+  skyVid.load();
+}
+function syncSky(){
+  if(!LIVE||!skyVid||!skyVid.src)return;
+  const on=D.visibilityState==='visible'&&hero.getBoundingClientRect().bottom>0;
+  if(on){if(skyVid.paused)skyVid.play().catch(()=>{})}
+  else if(!skyVid.paused)skyVid.pause();
+}
 async function boot(){
   try{
     if(NOGL)throw new Error('nogl requested');
     const t=D.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw new Error('no webgl');
+    armSky();
     const mod=await import('./assets/city.js');
-    world=await mod.buildWorld(canvas,{mobile:MOB(),CAP});
+    world=await mod.buildWorld(canvas,{mobile:MOB(),CAP,video:LIVE?skyVid:null});
     window.__gl=world.info;
   }catch(err){console.warn('[atlbotz] static fallback:',err&&(err.stack||err.message));H.classList.add('no-gl');world=null}
   worldReady=true;window.__ready=true;
   if(RM){if(atoz){atoz.style.opacity=1;atoz.style.transform='none';atoz.style.visibility='visible'}if(world){world.render(2,0,0,{x:0,y:0});placeTags(0)}}
+  syncSky();
 }
+D.addEventListener('visibilitychange',syncSky);
 
 function layout(){vw=innerWidth;vh=innerHeight;fitMark();fitFoot();measureMq();labelTags();if(world)world.resize();if(RM&&world){world.render(2,0,0,{x:0,y:0})}azFit()}
 addEventListener('resize',()=>{layout()});
@@ -619,6 +674,7 @@ function tick(dt){
   const hr=hero.getBoundingClientRect(),span=Math.max(1,hero.offsetHeight-vh),hp=clamp(-hr.top/span);
   heroS=RM?hp:damp(heroS,hp,2.05,dt);
   const heroVis=hr.bottom>0;
+  syncSky();
   if(heroVis&&!RM){
     const out=ss(.12,.44,heroS);ha.style.opacity=1-out;ha.style.transform=`translate3d(0,${-out*110}px,0)`;ha.style.visibility=out>.995?'hidden':'visible';
     if(atoz){const inn=RM||STILL?1:ss(2.6,4.2,clock);atoz.style.opacity=((inn*(1-out))).toFixed(3);atoz.style.transform=`translate3d(0,${((1-inn)*16+out*40).toFixed(1)}px,0)`;atoz.style.visibility=out>.995?'hidden':'visible'}azTick()
@@ -628,13 +684,13 @@ function tick(dt){
     if(world){const nx=pin?(mx/vw)*2-1:0,ny=pin?(my/vh)*2-1:0;world.render(clock,dt,heroS,{x:nx,y:ny});placeTags(ss(.22,.38,heroS)*(1-ss(.9,.985,heroS)))}
   }
   nav.classList.toggle('solid',sy>hero.offsetHeight-vh*.6);
-  const mid=vh*LINE,maxY=Math.max(1,Math.max(D.body.scrollHeight,H.scrollHeight)-vh),atEnd=scrollY>=maxY-2,force=RM||STATIC||REVEAL_ALL||atEnd;
+  const mid=vh*LINE,lastSec=$$(".sec").at(-1)||$(".foot"),atEnd=scrollY>vh&&lastSec&&lastSec.getBoundingClientRect().top<mid,force=RM||STATIC||REVEAL_ALL||atEnd;
   for(const o of revs){if(o.kick)continue;if(o.done&&!o.ln)continue;if(o.t0===null){const r=o.el.getBoundingClientRect();const hit=force||(o.ln?r.top<mid:r.top<vh*.9);if(hit)o.t0=force?clock-9:clock;else continue}
     const T=clock-o.t0-o.d;
     if(o.ln){const dur=.55,stag=.09,qe=t=>1-Math.pow(1-t,3);o.sp.forEach((s,i)=>{const k=force?1:qe(clamp((T-i*stag)/dur));s.style.transform=k>=1?'none':`translate3d(0,${((1-k)*105).toFixed(2)}%,0)`});const land=T-(o.sp.length-1)*stag;const sw=force?1:clamp((land-.16)/.34);if(o.sweep){o.sweep.style.opacity=(force||sw<=0||sw>=1)?'0':'1';o.sweep.style.transform=`translate3d(${(-130+sw*260).toFixed(1)}%,0,0)`}if(o.glow){const g=force?0:Math.max(0,1-Math.abs(sw-.5)*2)*.5;o.glow.style.opacity=g.toFixed(3)}if(o.hline){const hk=force?1:qe(clamp((land-.1)/.28));o.hline.style.transform=hk>=1?'none':`scaleX(${hk.toFixed(3)})`}if(o.hdata){const dT=land-.02;if(force||dT>=.22){o.hdata.style.opacity='1';o.hdata.textContent=o.hdata.dataset.c}else if(dT<=0){o.hdata.style.opacity='0'}else{o.hdata.style.opacity='1';const raw=o.hdata.dataset.c;o.hdata.textContent=[...raw].map((ch,i)=>ch===' '||ch==='·'?ch:GLY[(Math.floor((clock+i)*16)+i*9)%GLY.length]).join('')}}if(o.wat&&!force){const wr=o.el.getBoundingClientRect();o.wat.style.transform=`translate3d(0,${((wr.top-mid)*0.06).toFixed(1)}px,0)`}else if(o.wat){o.wat.style.transform='none'}if(force||T>dur+(o.sp.length-1)*stag+.36)o.done=true}
     else{const k=force?1:eo(clamp(T/2.2));o.el.style.opacity=k;o.el.style.transform=k>=1?'none':`translate3d(0,${(1-k)*44}px,0)`;if(o.pil)o.el.style.setProperty('--lw',k*100+'%');if(k>=1)o.done=true}}
   words.forEach(w=>{if(force){w.style.opacity=1;return}const wr=w.getBoundingClientRect();let t=clamp((mid-wr.top)/Math.max(24,wr.height));if(atEnd)t=1;w.style.opacity=.52+.48*t});
-  for(const o of kicks){if(o.t0===null){const r=o.el.getBoundingClientRect();if(force||r.top<mid)o.t0=force?clock-9:clock;else continue}const T=clock-o.t0;const kw=force?1:eo(clamp(T/.32));o.el.style.setProperty('--kw',kw.toFixed(3));o.chars.forEach((s,i)=>{const st=.14+i*.026,en=st+.34;if(force||T>=en){s.textContent=s.dataset.c;s.style.opacity=1}else if(T<st){s.style.opacity=0}else{s.style.opacity=1;s.textContent=GLY[(Math.floor(T*18)*7+i*13)%GLY.length]}});if(force||T>.14+o.chars.length*.026+.34)o.done=true}
+  for(const o of kicks){if(o.t0===null){const r=o.el.getBoundingClientRect();const heroKick=!!o.el.closest(".h-b");const hit=force||(heroKick?heroS>=.28:r.top<mid);if(hit)o.t0=force?clock-9:clock;else continue}const T=clock-o.t0;const kw=force?1:eo(clamp(T/.32));o.el.style.setProperty('--kw',kw.toFixed(3));o.chars.forEach((s,i)=>{const st=.14+i*.026,en=st+.34;if(force||T>=en){s.textContent=s.dataset.c;s.style.opacity=1}else if(T<st){s.style.opacity=0}else{s.style.opacity=1;s.textContent=GLY[(Math.floor(T*18)*7+i*13)%GLY.length]}});if(force||T>.14+o.chars.length*.026+.34)o.done=true}
   {const whoEl=$('.who');if(whoEl&&pills.some(p=>p.t0===null)){const wr=whoEl.getBoundingClientRect();if(force||wr.top<mid)pills.forEach(p=>{if(p.t0===null)p.t0=force?clock-9:clock})}}
   for(const p of pills){if(p.t0===null)continue;const r=p.el.getBoundingClientRect();const T=clock-p.t0-p.i*.07;const k=force?1:clamp(T/.7);p.sc=force?1:spring(k);p.op=force?1:clamp(T/.16);const vis=r.bottom>0&&r.top<vh;const ins=pin&&FINE&&mx>=r.left&&mx<=r.right&&my>=r.top&&my<=r.bottom;const tx=vis&&FINE&&!RM?((mx-(r.left+r.width/2))*0.06*(ins?1:.35)):0;const ty=vis&&!RM?clamp((r.top-mid)/vh,-1,1)*6*(p.i%3-1):0;p.gx=damp(p.gx,tx,8,dt||1);p.gy=damp(p.gy,ty,8,dt||1);const s=p.el.style;s.opacity=p.op.toFixed(3);s.setProperty('--sc',p.sc.toFixed(3));s.setProperty('--gx',p.gx.toFixed(2)+'px');s.setProperty('--gy',p.gy.toFixed(2)+'px');if((p.op>0||force)&&!RM){p.el.classList.add('go');s.setProperty('--a',((clock*140+p.i*50)%360).toFixed(1)+'deg')}if(k>=1)p.done=true}
 
