@@ -666,7 +666,7 @@ const $=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,damp=(a,b,l,dt)=>lerp(a,b,1-Math.exp(-l*dt));
 const ss=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)},eo=t=>t>=1?1:1-Math.pow(2,-10*t),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let sd=9;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
-let clock=0,vw=innerWidth,vh=innerHeight,REVEAL_ALL=false,STATIC=false;
+let clock=0,vw=innerWidth,vh=innerHeight,heroH=0,REVEAL_ALL=false,STATIC=false;
 const timers=[];const after=(s,f)=>timers.push({t:clock+s,f});
 const MOB=()=>vw<760;
 
@@ -880,7 +880,7 @@ function placeTags(k,overHero){
   vis().forEach(placeCard);
 }
 
-let heroS=0,heroH=0,lastY=scrollY,vel=0,grainK=-1;
+let heroS=0,lastY=scrollY,vel=0,grainK=-1;
 function tick(dt){
   for(let i=timers.length-1;i>=0;i--)if(clock>=timers[i].t){const f=timers[i].f;timers.splice(i,1);f()}
   const sy=scrollY;vel=damp(vel,dt>0?(sy-lastY)/dt:0,6,dt||1);lastY=sy;
