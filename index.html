@@ -144,6 +144,8 @@ button{font:inherit}
 .does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .does article{padding:20px 0 0;border-top:1px solid var(--line)}
 .does h3{margin:0 0 8px;font:700 clamp(22px,2.1vw,32px)/1.05 var(--f-d);letter-spacing:-.03em}
+.does h3 a{color:inherit;text-decoration:none}
+.does h3 a:hover,.does h3 a:focus-visible{color:var(--teal)}
 .does p{margin:0;color:rgba(244,239,232,.86);max-width:36ch}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px) clamp(20px,3vw,40px);margin:0;padding:0;list-style:none}
 .why li{color:var(--dim);padding-top:14px;border-top:1px solid var(--line);font:400 16px/1.45 var(--f-b)}
@@ -345,8 +347,9 @@ button{font:inherit}
     <div class="does">
       <article data-r><h3>Show-and-tell</h3><p>A Discord show-and-tell every other week. Camera on or off — doesn't matter.</p></article>
       <article data-r data-d=".08"><h3>Demos</h3><p>Hands-on show-and-tell, not lectures. Show what you're making. Rough edges welcome.</p></article>
-      <article data-r data-d=".16"><h3>Bot builds &amp; help threads</h3><p>Swap builds, ask questions, and get a hand when you're stuck — in the threads, from the keyboard.</p></article>
-      <article data-r data-d=".24"><h3>Discord</h3><p>Where we hang out between show-and-tells.</p></article>
+      <article data-r data-d=".16"><h3><a href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener">#help</a></h3><p>Stuck on a build, or just have a question? Post it in #help — the crew answers in its own thread.</p></article>
+      <article data-r data-d=".24"><h3><a href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener">#show-your-build</a></h3><p>Park your bot, agent, or demo in #show-your-build and get feedback between the every-other-week show-and-tells.</p></article>
+      <article data-r data-d=".32"><h3>Discord</h3><p>Where we hang out between show-and-tells.</p></article>
     </div>
   </div>
 
