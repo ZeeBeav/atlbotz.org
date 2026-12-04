@@ -114,11 +114,14 @@ button{font:inherit}
 .b2 .mq span{color:transparent;-webkit-text-stroke:1.2px var(--teal);font-size:clamp(28px,4.4vw,70px)}
 .mq svg{width:.46em;height:.46em;flex:none}
 .sec{position:relative;z-index:2;background:var(--bg);padding:clamp(96px,13vw,190px) var(--pad)}
-.kick{display:flex;align-items:center;gap:14px;color:var(--dim);margin:0 0 clamp(24px,3vw,40px)}
-.kick::before{content:"";width:34px;height:1px;background:var(--peach);box-shadow:0 0 8px var(--peach)}
+.kick{display:flex;align-items:center;gap:14px;color:var(--dim);margin:0 0 clamp(24px,3vw,40px);--kw:1}
+.kick::before{content:"";width:34px;height:1px;flex:none;background:var(--peach);box-shadow:0 0 8px var(--peach);transform:scaleX(var(--kw));transform-origin:0 50%}
 .kick b{color:var(--peach);font-weight:500}
+.kick-lab{min-width:0;flex:1}.kick .kch{display:inline-block}
+.js .kick{--kw:0}
+.js .kick .kch{opacity:0}
 .manifest{margin:0;font:700 clamp(31px,5.3vw,88px)/1.03 var(--f-d);letter-spacing:-.042em;max-width:16em}
-.manifest .w{opacity:.13}
+.manifest .w{opacity:.52}
 .manifest .hl{color:var(--peach)}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(64px,8vw,120px)}
 .pil{position:relative;padding-top:24px}
@@ -138,9 +141,13 @@ button{font:inherit}
 .blk{margin-top:clamp(48px,6.5vw,96px)}
 .blk .kick{margin-bottom:18px}
 .who{display:flex;flex-wrap:wrap;gap:10px}
-.who span{font:500 11px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.03)}
+.who span{--a:0deg;--gx:0px;--gy:0px;--sc:1;position:relative;isolation:isolate;display:inline-flex;align-items:center;font:500 11px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.03);transform:translate3d(var(--gx),var(--gy),0) scale(var(--sc));will-change:transform;box-shadow:0 0 0 0 transparent;transition:box-shadow .45s}
+.js .who span{--sc:.72;opacity:0}
+.who span::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),rgba(255,138,91,0) 0 210deg,var(--peach),var(--teal),rgba(42,240,207,0) 310deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none;transition:opacity .35s}
+.who span.go::before,.who span:hover::before,.who span:focus-visible::before{opacity:1}
+.who span:hover,.who span:focus-visible,.who span.pulse{box-shadow:0 0 0 1px rgba(42,240,207,.4),0 0 22px rgba(255,138,91,.5),0 0 34px rgba(42,240,207,.22)}
 .who-note{margin:16px 0 0;font:400 clamp(15px,1.4vw,18px)/1.45 var(--f-b);color:rgba(244,239,232,.86);max-width:44ch}
-.friends{margin:0;font:400 clamp(16px,1.5vw,20px)/1.5 var(--f-b);color:var(--dim);max-width:52ch}
+.friends{margin:0;font:400 clamp(16px,1.5vw,20px)/1.5 var(--f-b);color:rgba(244,239,232,.86);max-width:52ch}
 .does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .does article{padding:20px 0 0;border-top:1px solid var(--line)}
 .does h3{margin:0 0 8px;font:700 clamp(22px,2.1vw,32px)/1.05 var(--f-d);letter-spacing:-.03em}
@@ -148,11 +155,11 @@ button{font:inherit}
 .does h3 a:hover,.does h3 a:focus-visible{color:var(--teal)}
 .does p{margin:0;color:rgba(244,239,232,.86);max-width:36ch}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px) clamp(20px,3vw,40px);margin:0;padding:0;list-style:none}
-.why li{color:var(--dim);padding-top:14px;border-top:1px solid var(--line);font:400 16px/1.45 var(--f-b)}
+.why li{color:rgba(244,239,232,.86);padding-top:14px;border-top:1px solid var(--line);font:400 16px/1.45 var(--f-b)}
 .why li strong{display:block;color:var(--ink);font:700 18px/1.2 var(--f-d);letter-spacing:-.03em;margin-bottom:6px}
 .expect{margin-top:18px;padding:clamp(22px,3vw,40px);border-radius:24px;background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07);max-width:46rem}
 .expect h3{margin:0 0 10px;font:700 clamp(26px,3vw,44px)/1 var(--f-d);letter-spacing:-.035em}
-.expect p{margin:0;color:var(--dim);max-width:none}
+.expect p{margin:0;color:rgba(244,239,232,.86);max-width:none}
 .vibe{margin:clamp(40px,5vw,72px) 0 0;font:700 clamp(26px,3.6vw,52px)/1.15 var(--f-d);letter-spacing:-.04em;max-width:18em}
 .show-cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;margin-top:28px}
 #show .note{margin:18px 0 0;max-width:46ch}
@@ -164,6 +171,9 @@ button{font:inherit}
 .h2{margin:0;font:800 clamp(46px,9.4vw,162px)/.84 var(--f-d);letter-spacing:-.055em}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .ln>span{display:block;transform-origin:0 100%}
+.lch{display:inline-block}
+.lch.sp{width:.28em}
+.lword,.kword{display:inline-block;white-space:nowrap}
 .h2 sup{font:500 12px/1 var(--f-m);letter-spacing:.16em;color:var(--teal);vertical-align:top;margin-left:.7em;position:relative;top:1.4em}
 .note{color:var(--dim);max-width:34ch;text-align:right;margin:0}
 .note b{color:var(--teal);font-weight:500}
@@ -252,7 +262,8 @@ button{font:inherit}
 .grain{position:fixed;inset:-120px;z-index:90;pointer-events:none;background-image:var(--noise);background-size:170px;opacity:.06}
 .still .nav,.still .h-a,.still .h-b,.still .hud,.still .prog,.still .shade,.still .cur,.still .grain,.still .atoz{display:none!important}
 .js [data-r]:not([data-r="ln"]){opacity:0;transform:translateY(44px)}
-.js [data-r="ln"] .ln>span{transform:translateY(106%)}
+.js [data-r="ln"] .lch{transform:translate3d(0,108%,0) skewX(8deg)}
+.js [data-r="ln"] .ln>span{transform:none}
 @media (max-width:900px){.cards{grid-template-columns:1fr}.cards>*,.cards>:nth-child(4),.cards>:nth-child(5){grid-column:auto}.card{min-height:330px}.jgrid{grid-template-columns:1fr}.tbox{grid-template-columns:1fr}.does,.why{grid-template-columns:1fr}}
 @media (max-width:760px){
  .nav-links{display:none}.nav{padding:12px var(--pad)}
@@ -271,8 +282,11 @@ button{font:inherit}
 @media (prefers-reduced-motion:reduce){
  .hero{height:100vh;height:100svh}.h-b,.hud,.prog,.intro{display:none!important}
  .cue b::after,.caret,.spin{animation:none}
- .js [data-r]:not([data-r="ln"]),.js [data-r="ln"] .ln>span{opacity:1!important;transform:none!important}
+ .js [data-r]:not([data-r="ln"]),.js [data-r="ln"] .ln>span,.js [data-r="ln"] .lch{opacity:1!important;transform:none!important}
  .manifest .w,.word-rev .w{opacity:1!important}
+ .js .kick{--kw:1}
+ .js .kick .kch{opacity:1!important}
+ .js .who span{opacity:1!important;--sc:1;transform:none!important;filter:none!important}
  *,*::before,*::after{transition:none!important}
 }
 </style>
@@ -327,69 +341,69 @@ button{font:inherit}
 </section>
 
 <section class="sec about" id="about">
-  <p class="kick mono" data-r><b>(01)</b> What this is</p>
+  <p class="kick mono"><b>(01)</b> What this is</p>
   <h2 class="mission" data-r="ln"><span class="ln"><span><em>Atlanta's</em> home for AI and SI enthusiasts.</span></span></h2>
   <p class="mission-sub" data-r>Introductions, interaction, and fellowship.</p>
   <p class="graf word-rev">Atlanta's AI scene is busy — Midtown and Tech Square (Georgia Tech, ATDC), East Atlanta, and the north metro. AtlBotZ is the place for people who actually run and build personal AI bots and agents. Pull up a chair, show us what you're making, and meet your people.</p>
   <div class="exist" data-r>
     <p class="kick mono">Why we exist</p>
-    <p>With the speed of change in this space, we believe crowdsourcing is our best hope to stay informed and in tune with the rapid development within the platforms.</p>
+    <p class="word-rev">With the speed of change in this space, we believe crowdsourcing is our best hope to stay informed and in tune with the rapid development within the platforms.</p>
   </div>
 
   <div class="blk" data-r>
     <p class="kick mono">Who it's for</p>
     <div class="who"><span>Builders</span><span>Tinkerers</span><span>Pros</span><span>Curious newcomers</span><span>All levels</span></div>
-    <p class="who-note">If you run a personal AI bot or agent, want to, or just want to see one in the wild — you're in. Camera on or off, doesn't matter.</p>
+    <p class="who-note word-rev">If you run a personal AI bot or agent, want to, or just want to see one in the wild — you're in. Camera on or off, doesn't matter.</p>
   </div>
 
   <div class="blk">
-    <p class="kick mono" data-r>What we do</p>
+    <p class="kick mono">What we do</p>
     <div class="does">
-      <article data-r><h3>Show-and-tell</h3><p>A Discord show-and-tell every other week. Camera on or off — doesn't matter.</p></article>
-      <article data-r data-d=".08"><h3>Demos</h3><p>Hands-on show-and-tell, not lectures. Show what you're making. Rough edges welcome.</p></article>
-      <article data-r data-d=".16"><h3><a href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener">#help</a></h3><p>Stuck on a build, or just have a question? Post it in #help — the crew answers in its own thread.</p></article>
-      <article data-r data-d=".24"><h3><a href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener">#show-your-build</a></h3><p>Park your bot, agent, or demo in #show-your-build and get feedback between the every-other-week show-and-tells.</p></article>
-      <article data-r data-d=".32"><h3>Discord</h3><p>Where we hang out between show-and-tells.</p></article>
+      <article data-r><h3>Show-and-tell</h3><p class="word-rev">A Discord show-and-tell every other week. Camera on or off — doesn't matter.</p></article>
+      <article data-r data-d=".08"><h3>Demos</h3><p class="word-rev">Hands-on show-and-tell, not lectures. Show what you're making. Rough edges welcome.</p></article>
+      <article data-r data-d=".16"><h3><a href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener">#help</a></h3><p class="word-rev">Stuck on a build, or just have a question? Post it in #help — the crew answers in its own thread.</p></article>
+      <article data-r data-d=".24"><h3><a href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener">#show-your-build</a></h3><p class="word-rev">Park your bot, agent, or demo in #show-your-build and get feedback between the every-other-week show-and-tells.</p></article>
+      <article data-r data-d=".32"><h3>Discord</h3><p class="word-rev">Where we hang out between show-and-tells.</p></article>
     </div>
   </div>
 
   <div class="blk">
-    <p class="kick mono" data-r>Why join</p>
+    <p class="kick mono">Why join</p>
     <ul class="why">
-      <li data-r><strong>Meet your people</strong> The folks who actually run and build personal AI bots and agents — all levels, online, from the 404.</li>
-      <li data-r data-d=".08"><strong>Show your work</strong> Hands-on show-and-tell, not lectures. Camera optional. Rough edges welcome.</li>
-      <li data-r data-d=".16"><strong>Get a hand</strong> Help threads and a Discord for questions between show-and-tells.</li>
-      <li data-r data-d=".24"><strong>Stay in the room</strong> Fellowship that doesn't end when the call does.</li>
+      <li class="word-rev" data-r><strong>Meet your people</strong> The folks who actually run and build personal AI bots and agents — all levels, online, from the 404.</li>
+      <li class="word-rev" data-r data-d=".08"><strong>Show your work</strong> Hands-on show-and-tell, not lectures. Camera optional. Rough edges welcome.</li>
+      <li class="word-rev" data-r data-d=".16"><strong>Get a hand</strong> Help threads and a Discord for questions between show-and-tells.</li>
+      <li class="word-rev" data-r data-d=".24"><strong>Stay in the room</strong> Fellowship that doesn't end when the call does.</li>
     </ul>
   </div>
 
   <div class="blk">
-    <p class="kick mono" data-r>Friends in the scene</p>
-    <p class="friends" data-r>We're an online Atlanta crew. We complement friends like Dirty South AI, AI Tinkerers, and Atlanta AI. We welcome cross-posting and collaboration.</p>
+    <p class="kick mono">Friends in the scene</p>
+    <p class="friends word-rev" data-r>We're an online Atlanta crew. We complement friends like Dirty South AI, AI Tinkerers, and Atlanta AI. We welcome cross-posting and collaboration.</p>
   </div>
 </section>
 
 <section class="sec expect-sec" id="show">
-  <p class="kick mono" data-r><b>(02)</b> The first gathering</p>
+  <p class="kick mono"><b>(02)</b> The first gathering</p>
   <h2 class="h2" data-r="ln"><span class="ln"><span>The Discord</span></span><span class="ln"><span>Show &amp; Tell</span></span></h2>
   <p class="note mono" data-r>Every other week. Mon, Dec 21 · 5:30–6:30 PM ET · Online on Discord.</p>
   <div class="expect neon grainy" data-r>
     <h3>What to expect</h3>
-    <p>Drop in on Discord. Camera on or off — doesn't matter. Show what you're building, or just lurk. Short demos, questions, laughs. Staying safe behind our keyboards, like we obviously love to be. We'll holler when the first one is on the books.</p>
+    <p class="word-rev">Drop in on Discord. Camera on or off — doesn't matter. Show what you're building, or just lurk. Short demos, questions, laughs. Staying safe behind our keyboards, like we obviously love to be. We'll holler when the first one is on the books.</p>
   </div>
   <div class="show-cta" data-r>
     <a class="btn mag" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
     <a class="rsvp" href="https://luma.com/6c9l18yk" target="_blank" rel="noopener">Add to calendar / RSVP<svg><use href="#arr"/></svg></a>
   </div>
-  <p class="vibe" data-r>Sweet-tea hospitality. Zero gatekeeping. <em>Built in the 404.</em></p>
+  <p class="vibe word-rev" data-r>Sweet-tea hospitality. Zero gatekeeping. <em>Built in the 404.</em></p>
 </section>
 
 <section class="sec join" id="join">
   <div class="jgrid">
     <div>
-      <p class="kick mono" data-r><b>(03)</b> Join the crew</p>
+      <p class="kick mono"><b>(03)</b> Join the crew</p>
       <h2 class="big" data-r="ln"><span class="ln"><span>Pull up</span></span><span class="ln"><span>a <em>chair.</em></span></span></h2>
-      <p class="jsub" data-r>Name and email — that's it. We'll holler when the first show-and-tell is on the books.</p>
+      <p class="jsub word-rev" data-r>Name and email — that's it. We'll holler when the first show-and-tell is on the books.</p>
     </div>
     <form class="form neon grainy" action="#" method="post" novalidate data-r>
       <div class="form-h mono"><span>Intro card</span><span>02 fields</span></div>
@@ -408,8 +422,8 @@ button{font:inherit}
   <div class="tbox neon grainy" data-r>
     <div>
       <p class="kick mono"><b>(04)</b> The hangout</p>
-      <h2>Join the<br><em>Discord.</em></h2>
-      <p>The room we actually live in — swap builds, ask questions, and keep the fellowship going between show-and-tells.</p>
+      <h2 data-r="ln"><span class="ln"><span>Join the</span></span><span class="ln"><span><em>Discord.</em></span></span></h2>
+      <p class="word-rev">The room we actually live in — swap builds, ask questions, and keep the fellowship going between show-and-tells.</p>
       <a class="btn mag" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
     </div>
     <div class="term" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i><span>#general — atlbotz</span></div><div class="term-body"></div></div>
@@ -460,9 +474,11 @@ function fitMark(){
 const fm=$('.fmark span');
 function fitFoot(){fm.style.fontSize='100px';fm.style.fontSize=100*(fm.parentElement.clientWidth/fm.getBoundingClientRect().width)*.99+'px'}
 
-const man=$('.word-rev')||$('.manifest'),words=[]; if(man){
-[...man.childNodes].forEach(n=>{const hl=n.nodeType===1,fr=D.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(D.createTextNode(p));return}const s=D.createElement('span');s.className='w'+(hl?' hl':'');s.textContent=p;fr.appendChild(s);words.push(s)});n.replaceWith(fr)});
-}
+const LINE=1/3,words=[];
+function wrapWords(root){const walk=n=>{if(n.nodeType===3){const parts=n.textContent.split(/(\s+)/);if(!parts.some(p=>p&&!/^\s+$/.test(p)))return;const fr=D.createDocumentFragment(),hl=!!(n.parentElement&&n.parentElement.closest&&n.parentElement.closest('.hl'));parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(D.createTextNode(p));return}const s=D.createElement('span');s.className='w'+(hl?' hl':'');s.textContent=p;fr.appendChild(s);words.push(s)});n.replaceWith(fr)}else if(n.nodeType===1&&!n.classList.contains('w')){[...n.childNodes].forEach(walk)}};[...root.childNodes].forEach(walk)}
+$$('.word-rev').forEach(wrapWords);
+function splitLetters(el){const out=[];const walk=n=>{if(n.nodeType===3){const fr=D.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){const sp=D.createElement('span');sp.className='lch sp';sp.textContent=part;fr.appendChild(sp);return}const word=D.createElement('span');word.className='lword';for(const ch of part){const s=D.createElement('span');s.className='lch';s.textContent=ch;word.appendChild(s);out.push(s)}fr.appendChild(word)});n.replaceWith(fr)}else if(n.nodeType===1&&n.tagName!=='BR'&&!n.classList.contains('lch')&&!n.classList.contains('lword')){[...n.childNodes].forEach(walk)}};[...el.childNodes].forEach(walk);return out}
+
 
 const mqs=$$('.mq').map((el,i)=>{el.innerHTML=el.innerHTML.repeat(4);return{el,x:-200*i,dir:i%2?1:-1,w:1}});
 const measureMq=()=>mqs.forEach(m=>m.w=m.el.scrollWidth/2);
@@ -472,7 +488,11 @@ const hud=$('.hud');
 TAGS.forEach(t=>{const el=D.createElement('div');el.className='tag';el.innerHTML='<s></s><i></i><span></span>';hud.appendChild(el);t.el=el;t.sp=el.querySelector('span')});
 const labelTags=()=>TAGS.forEach(t=>{t.sp.innerHTML=(MOB()?t.s:t.t)+'<em>'+t.c+'</em>';t.el.style.setProperty('--lift',(MOB()?t.l*.6:t.l)+'px')});
 
-const revs=$$('[data-r]').map(el=>({el,ln:el.dataset.r==='ln',d:+(el.dataset.d||0),t0:null,done:false,sp:$$('.ln>span',el),pil:el.classList.contains('pil')}));
+const revs=$$('[data-r]').map(el=>{const ln=el.dataset.r==='ln',sp=$$('.ln>span',el);return{el,ln,d:+(el.dataset.d||0),t0:null,done:false,sp,letters:ln?sp.flatMap(splitLetters):[],pil:el.classList.contains('pil'),kick:el.classList.contains('kick')}});
+const kicks=$$('.kick').map(el=>{const lab=D.createElement('span');lab.className='kick-lab';while(el.firstChild)lab.appendChild(el.firstChild);el.appendChild(lab);const chars=[];const wrap=n=>{if(n.nodeType===3){const fr=D.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){fr.appendChild(D.createTextNode(part));return}const word=D.createElement('span');word.className='kword';for(const ch of part){const s=D.createElement('span');s.className='kch';s.dataset.c=ch;s.textContent=ch;word.appendChild(s);chars.push(s)}fr.appendChild(word)});n.replaceWith(fr)}else if(n.nodeType===1&&!n.classList.contains('kch')&&!n.classList.contains('kword')){[...n.childNodes].forEach(wrap)}};[...lab.childNodes].forEach(wrap);return{el,chars,t0:null,done:false}});
+const spring=t=>t>=1?1:1-Math.exp(-8*t)*Math.cos(10*t);
+const pills=$$('.who span').map((el,i)=>{el.setAttribute('tabindex','0');const enter=()=>el.classList.add('pulse'),leave=()=>el.classList.remove('pulse');el.addEventListener('pointerenter',enter);el.addEventListener('pointerleave',leave);el.addEventListener('pointerdown',()=>{el.classList.add('pulse')});el.addEventListener('blur',leave);return{el,i,t0:null,done:false,sc:.72,op:0,gx:0,gy:0}});
+
 const cards=$$('.card').map((el,i)=>({el,i,rx:0,ry:0,hv:0,mx:.5,my:.3,dr:.32,len:0,hot:el.querySelector('.r-hot')}));
 cards.forEach(c=>{c.len=Math.ceil(c.hot.getTotalLength())+2;c.el.style.setProperty('--len',c.len)});
 const neons=$$('.form.neon,.tbox.neon').map((el,i)=>({el,i}));
@@ -546,11 +566,16 @@ function tick(dt){
     if(world){const nx=pin?(mx/vw)*2-1:0,ny=pin?(my/vh)*2-1:0;world.render(clock,dt,heroS,{x:nx,y:ny});placeTags(ss(.22,.38,heroS)*(1-ss(.9,.985,heroS)))}
   }
   nav.classList.toggle('solid',sy>hero.offsetHeight-vh*.6);
-  for(const o of revs){if(o.done)continue;if(o.t0===null){const r=o.el.getBoundingClientRect();if(r.top<vh*(REVEAL_ALL?1.3:.9))o.t0=clock;else continue}
+  const mid=vh*LINE,maxY=Math.max(1,Math.max(D.body.scrollHeight,H.scrollHeight)-vh),atEnd=scrollY>=maxY-2,force=RM||STATIC||REVEAL_ALL||atEnd;
+  for(const o of revs){if(o.kick)continue;if(o.done&&!o.ln)continue;if(o.t0===null){const r=o.el.getBoundingClientRect();const hit=force||(o.ln?r.top<mid:r.top<vh*.9);if(hit)o.t0=force?clock-9:clock;else continue}
     const T=clock-o.t0-o.d;
-    if(o.ln){o.sp.forEach((s,i)=>{const k=eo(clamp((T-i*.22)/2.3));s.style.transform=`translate3d(0,${(1-k)*106}%,0) rotate(${(1-k)*4}deg)`});if(T>4)o.done=true}
-    else{const k=eo(clamp(T/2.2));o.el.style.opacity=k;o.el.style.transform=k>=1?'none':`translate3d(0,${(1-k)*44}px,0)`;if(o.pil)o.el.style.setProperty('--lw',k*100+'%');if(k>=1)o.done=true}}
-  {if(man){const mid=vh*.5,maxY=Math.max(1,Math.max(D.body.scrollHeight,H.scrollHeight)-vh),atEnd=scrollY>=maxY-2;words.forEach(w=>{if(RM||STATIC){w.style.opacity=1;return}const wr=w.getBoundingClientRect();let t=clamp((mid-wr.top)/Math.max(24,wr.height));if(atEnd)t=1;w.style.opacity=.52+.48*t})}}
+    if(o.ln){o.letters.forEach((s,i)=>{const k=force?1:eo(clamp((T-i*.038)/1.05));s.style.transform=k>=1?'none':`translate3d(0,${((1-k)*108).toFixed(2)}%,0) skewX(${((1-k)*8).toFixed(2)}deg)`});if(force||T>2.4)o.done=true}
+    else{const k=force?1:eo(clamp(T/2.2));o.el.style.opacity=k;o.el.style.transform=k>=1?'none':`translate3d(0,${(1-k)*44}px,0)`;if(o.pil)o.el.style.setProperty('--lw',k*100+'%');if(k>=1)o.done=true}}
+  words.forEach(w=>{if(force){w.style.opacity=1;return}const wr=w.getBoundingClientRect();let t=clamp((mid-wr.top)/Math.max(24,wr.height));if(atEnd)t=1;w.style.opacity=.52+.48*t});
+  for(const o of kicks){if(o.t0===null){const r=o.el.getBoundingClientRect();if(force||r.top<mid)o.t0=force?clock-9:clock;else continue}const T=clock-o.t0;const kw=force?1:eo(clamp(T/.32));o.el.style.setProperty('--kw',kw.toFixed(3));o.chars.forEach((s,i)=>{const st=.14+i*.026,en=st+.34;if(force||T>=en){s.textContent=s.dataset.c;s.style.opacity=1}else if(T<st){s.style.opacity=0}else{s.style.opacity=1;s.textContent=GLY[(Math.floor(T*18)*7+i*13)%GLY.length]}});if(force||T>.14+o.chars.length*.026+.34)o.done=true}
+  {const whoEl=$('.who');if(whoEl&&pills.some(p=>p.t0===null)){const wr=whoEl.getBoundingClientRect();if(force||wr.top<mid)pills.forEach(p=>{if(p.t0===null)p.t0=force?clock-9:clock})}}
+  for(const p of pills){if(p.t0===null)continue;const r=p.el.getBoundingClientRect();const T=clock-p.t0-p.i*.07;const k=force?1:clamp(T/.7);p.sc=force?1:spring(k);p.op=force?1:clamp(T/.16);const vis=r.bottom>0&&r.top<vh;const ins=pin&&FINE&&mx>=r.left&&mx<=r.right&&my>=r.top&&my<=r.bottom;const tx=vis&&FINE&&!RM?((mx-(r.left+r.width/2))*0.06*(ins?1:.35)):0;const ty=vis&&!RM?clamp((r.top-mid)/vh,-1,1)*6*(p.i%3-1):0;p.gx=damp(p.gx,tx,8,dt||1);p.gy=damp(p.gy,ty,8,dt||1);const s=p.el.style;s.opacity=p.op.toFixed(3);s.setProperty('--sc',p.sc.toFixed(3));s.setProperty('--gx',p.gx.toFixed(2)+'px');s.setProperty('--gy',p.gy.toFixed(2)+'px');if((p.op>0||force)&&!RM){p.el.classList.add('go');s.setProperty('--a',((clock*140+p.i*50)%360).toFixed(1)+'deg')}if(k>=1)p.done=true}
+
   if(!RM){const sp=12+Math.min(Math.abs(vel)*.1,90),dir=vel<-2?-1:1;mqs.forEach(m=>{m.x+=m.dir*dir*sp*dt;if(m.x<-m.w)m.x+=m.w;if(m.x>0)m.x-=m.w;m.el.style.transform=`translate3d(${m.x.toFixed(2)}px,0,0)`})}
   for(const c of cards){const r=c.el.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const ins=pin&&FINE&&mx>=r.left&&mx<=r.right&&my>=r.top&&my<=r.bottom;const px=(mx-r.left)/r.width,py=(my-r.top)/r.height;
     c.rx=damp(c.rx,ins?(.5-py)*13:0,7,dt);c.ry=damp(c.ry,ins?(px-.5)*15:0,7,dt);c.hv=damp(c.hv,ins?1:0,6,dt);c.dr=damp(c.dr,ins?1:.32,3.2,dt);if(ins){c.mx=px;c.my=py}
