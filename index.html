@@ -84,7 +84,7 @@ button{font:inherit}
 .h-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;margin-top:clamp(16px,2.6vh,30px);padding-top:clamp(14px,2.2vh,24px);border-top:1px solid var(--line)}
 .lede{margin:0;max-width:36ch;font:500 clamp(17px,1.45vw,22px)/1.32 var(--f-b)}
 .lede em{font-style:normal;color:var(--peach-hi)}
-.h-cta{display:flex;align-items:center;gap:26px}
+.h-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
 .cue{display:flex;align-items:center;gap:12px;color:var(--dim)}
 .cue b{position:relative;width:1px;height:40px;background:var(--line);overflow:hidden}
 .cue b::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--peach);animation:cue 3.2s var(--ease) infinite}
@@ -166,6 +166,15 @@ button{font:inherit}
 .expect p{margin:0;color:rgba(244,239,232,.86);max-width:none}
 .vibe{margin:clamp(40px,5vw,72px) 0 0;font:700 clamp(26px,3.6vw,52px)/1.15 var(--f-d);letter-spacing:-.04em;max-width:18em}
 .show-cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;margin-top:28px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid rgba(244,239,232,.22);box-shadow:none}
+.btn.alt .ar{background:rgba(244,239,232,.08)}
+.btn.alt .ar path{stroke:var(--teal)}
+.btn.alt:hover{color:#0b0806;border-color:var(--peach)}
+.btn.alt:hover .ar{background:#0b0806}
+.btn.alt:hover .ar path{stroke:var(--peach)}
+.date-cta{margin:16px 0 0}
+.form.remind .btn{position:static;width:100%;max-width:100%}
+.remind-blurb{margin:2px 0 8px;color:var(--dim);font:500 15px/1.45 var(--f-b);max-width:36ch}
 #show .note{margin:18px 0 0;max-width:46ch}
 #show .note-sub{margin:8px 0 0;max-width:46ch;color:rgba(244,239,232,.72)}
 #show .h2{font-size:clamp(42px,7.6vw,128px)}
@@ -321,7 +330,6 @@ button{font:inherit}
 <header class="nav">
   <a class="logo" href="#top" aria-label="AtlBotZ home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8.4" fill="#ff8a5b"/><rect x="7.2" y="11.9" width="9.6" height="3.2" rx="1.6" fill="#060609"/><path d="M12.5 5.3 15.4 3.6" stroke="#2af0cf" stroke-width="1.5" stroke-linecap="round"/><circle cx="16.3" cy="3.1" r="1.9" fill="#2af0cf"/></svg><span><b>Atl</b>BotZ</span></a>
   <nav class="nav-links mono" aria-label="Sections"><a href="#about">The crew</a><a href="#show">Show &amp; Tell</a><a href="#talk">Discord</a></nav>
-  <a class="pill mag" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener">Join the Discord<span class="dot"><svg><use href="#arr"/></svg></span></a>
 </header>
 
 <main>
@@ -344,7 +352,8 @@ button{font:inherit}
       <div class="h-row">
         <p class="lede">We're Atlanta's crew of people who <em>run and build personal AI bots and agents</em>. Come for fellowship, tips &amp; tricks… err, hacks.</p>
         <div class="h-cta">
-          <a class="btn mag" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+          <a class="btn" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+          <a class="btn alt" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
           <span class="cue mono"><b></b>Scroll</span>
         </div>
       </div>
@@ -406,13 +415,14 @@ button{font:inherit}
   <h2 class="h2" data-r="ln"><span class="ln"><span>The Discord</span></span><span class="ln"><span>Show &amp; Tell</span></span></h2>
   <p class="note mono" data-r>Every other week. Mon, Dec 21 · 5:30–6:30 PM ET · Online on Discord.</p>
   <p class="note-sub mono" data-r data-d=".06">Alpharetta to East Atlanta, no traffic required.</p>
+  <p class="date-cta" data-r data-d=".1"><a class="btn alt" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a></p>
   <div class="expect neon grainy" data-r>
     <h3>What to expect</h3>
     <p class="word-rev">Drop in on Discord. Camera on or off — doesn't matter. Show what you're building, or just lurk. Short demos, questions, laughs. Staying safe behind our keyboards, like we obviously love to be. We'll holler when the first one is on the books.</p>
   </div>
   <div class="show-cta" data-r>
-    <a class="btn mag" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
-    <a class="rsvp" href="https://luma.com/6c9l18yk" target="_blank" rel="noopener">Add to calendar / RSVP<svg><use href="#arr"/></svg></a>
+    <a class="btn" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+    <a class="btn alt" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
   </div>
   <p class="vibe word-rev" data-r>Sweet-tea hospitality. Zero gatekeeping. <em>Built in the 404.</em></p>
 </section>
@@ -422,18 +432,14 @@ button{font:inherit}
     <div>
       <p class="kick mono"><b>(03)</b> Join the crew</p>
       <h2 class="big" data-r="ln"><span class="ln"><span>Pull up</span></span><span class="ln"><span>a <em>chair.</em></span></span></h2>
-      <p class="jsub word-rev" data-r>Name and email — that's it. We'll holler when the first show-and-tell is on the books.</p>
+      <p class="jsub word-rev" data-r>Get show-and-tell reminders on Luma — RSVP and we'll keep you in the loop.</p>
     </div>
-    <form class="form neon grainy" action="#" method="post" novalidate data-r>
-      <div class="form-h mono"><span>Intro card</span><span>02 fields</span></div>
-      <label class="field"><input type="text" name="name" autocomplete="name" placeholder=" " required><span>Your name</span></label>
-      <label class="field"><input type="email" name="email" autocomplete="email" placeholder=" " required><span>Email</span></label>
-      <div class="brow">
-        <button class="btn mag" type="submit"><span class="bl"><span>Count me in</span><span>Count me in</span></span><span class="ar"><svg><use href="#arr"/></svg></span><span class="spin"></span><svg class="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-        <p class="done" aria-live="polite">Join us on Discord — the email list isn't live yet.</p>
-      </div>
-      <p class="f-note">The email list isn't live yet — join us on Discord.</p>
-    </form>
+    <div class="form neon grainy remind" data-r>
+      <div class="form-h mono"><span>Reminders</span><span>via Luma</span></div>
+      <p class="remind-blurb">Get show-and-tell reminders. RSVP on Luma and add the event to your calendar.</p>
+      <a class="btn alt" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>Get show-and-tell reminders</span><span>Get show-and-tell reminders</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+      <p class="f-note">Opens the Luma event in a new tab.</p>
+    </div>
   </div>
 </section>
 
@@ -443,7 +449,7 @@ button{font:inherit}
       <p class="kick mono"><b>(04)</b> The hangout</p>
       <h2 data-r="ln"><span class="ln"><span>Join the</span></span><span class="ln"><span><em>Discord.</em></span></span></h2>
       <p class="word-rev">The room we actually live in — swap builds, ask questions, and keep the fellowship going between show-and-tells.</p>
-      <a class="btn mag" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+      <a class="btn" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
     </div>
     <div class="term" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i><span>#general — atlbotz</span></div><div class="term-body"><noscript><p><span class="g">$ </span>atlbotz --status
 <span class="q">&gt; </span>crew: assembling in the 404
@@ -455,7 +461,7 @@ button{font:inherit}
 </main>
 
 <footer class="foot">
-  <p class="fmark"><span>ATLBOTZ.ORG</span></p>
+  <p class="fmark"><span><a href="http://atlbotz.org/">ATLBOTZ.ORG</a></span></p>
   <div class="frow mono"><span><b>AtlBotZ.org</b> — Atlanta, GA</span><span>Made by humans (and a few bots)</span><span>ATL · 404 · ONLINE</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
@@ -568,7 +574,7 @@ const termTotal=TERM.reduce((s,[,t])=>s+t.length,0);
 function termCharsAt(t){const cps=8,pause=.95;let acc=0,n=0;for(const[,txt] of TERM){for(let i=0;i<txt.length;i++){acc+=1/cps;if(t<acc)return n;n++;if(txt[i]==='\n')acc+=pause}}return n}
 
 const form=$('.form');
-form.addEventListener('submit',e=>{e.preventDefault();window.open('https://discord.gg/4Ef4UJurQ','_blank','noopener');});
+if(form&&form.tagName==='FORM')form.addEventListener('submit',e=>{e.preventDefault();window.open('https://discord.gg/4Ef4UJurQ','_blank','noopener');});
 function burst(){const b=$('.brow');const C=['#ff8a5b','#2af0cf','#ffb48f','#f4efe8'];for(let i=0;i<22;i++){const s=D.createElement('i');s.className='spark';const a=rnd()*Math.PI*2,r=40+rnd()*70;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r*.7+'px');s.style.setProperty('--c',C[i%4]);b.appendChild(s);after(1.1,()=>s.remove())}}
 
 const intro=$('.intro'),introN=$('.intro-n span'),introB=$('.intro-bar b');
