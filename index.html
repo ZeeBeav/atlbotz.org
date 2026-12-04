@@ -53,7 +53,7 @@ button{font:inherit}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#07060c}
 #gl{display:none}
 .plx{position:absolute;inset:0;z-index:0;overflow:hidden;background:#07060c}
-.shot{position:absolute;transform-origin:50% 32%}
+.shot{position:absolute;transform-origin:50% 32%;will-change:transform;backface-visibility:hidden}
 .ly{position:absolute;inset:0;pointer-events:none;will-change:transform}
 .ly img,.ly-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
 .ly-sky{z-index:0}.ly-far{z-index:1}.ly-towers{z-index:2}.ly-fore{z-index:3}.ly-streak{z-index:3;mix-blend-mode:screen;opacity:0;pointer-events:none}
@@ -123,6 +123,8 @@ button{font:inherit}
 .cue b::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--peach);animation:cue 3.2s var(--ease) infinite}
 @keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
 .h-b{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,7vh,84px);z-index:6;pointer-events:none}
+.h-b .hwat{position:absolute;left:-.04em;top:1.15em;z-index:0;font-size:clamp(120px,28vw,280px);line-height:.7}
+.h-b .sb{position:relative;z-index:2}
 .h-b p.kick.mono{display:inline-flex;width:fit-content;margin:0 0 18px;opacity:0;white-space:nowrap;max-width:100%;font:600 clamp(15px,1.55vw,20px)/1.15 var(--f-m);letter-spacing:.12em;color:#fff8ef;text-shadow:0 1px 2px #000,0 0 14px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.7);padding:6px 10px;background:rgba(6,6,9,.5);border-radius:6px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .sb{margin:0;font:700 clamp(38px,6.4vw,108px)/.98 var(--f-d);letter-spacing:-.045em;overflow:hidden;padding-bottom:.05em;text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.5)}
 .sb span{display:block;transform:translateY(110%)}
@@ -151,7 +153,7 @@ button{font:inherit}
 .b2 .mq span{color:transparent;-webkit-text-stroke:1.2px var(--teal);font-size:clamp(28px,4.4vw,70px)}
 .mq svg{width:.46em;height:.46em;flex:none}
 .sec{position:relative;z-index:2;background:transparent;padding:clamp(36px,4.9vw,72px) var(--pad);overflow-x:clip}.sec .kick,.sec .mission,.sec .mission-sub,.sec .graf,.sec .h2,.sec .big,.sec .jsub,.sec .note,.sec .note-sub,.sec .vibe,.sec .friends,.sec .who-note,.sec h3,.sec .why li{text-shadow:0 1px 16px rgba(6,6,9,.9),0 1px 2px rgba(6,6,9,.8)}
-.kick{display:flex;align-items:center;gap:16px;color:rgba(244,239,232,.88);margin:0 0 clamp(12px,1.5vw,20px);--kw:1;font-size:clamp(14px,1.15vw,15px);letter-spacing:.14em}
+.kick{position:relative;z-index:3;display:flex;align-items:center;gap:16px;color:rgba(244,239,232,.88);margin:0 0 clamp(12px,1.5vw,20px);--kw:1;font-size:clamp(14px,1.15vw,15px);letter-spacing:.14em}
 .kick::before{content:"";width:clamp(40px,3vw,46px);height:1.5px;flex:none;background:var(--peach);box-shadow:0 0 8px var(--peach);transform:scaleX(var(--kw));transform-origin:0 50%}
 .kick b{color:var(--peach);font-weight:500}
 .kick-lab{min-width:0;flex:1}.kick .kch{display:inline-block}
@@ -208,10 +210,10 @@ button{font:inherit}
 .date-cta{margin:16px 0 0}
 .form.remind .btn{position:static;width:100%;max-width:100%}
 .remind-blurb{margin:2px 0 8px;color:rgba(244,239,232,.88);font:500 15px/1.45 var(--f-b);max-width:36ch}
-#show .note{margin:12px 0 0;max-width:46ch}
-#show .note-sub{margin:6px 0 0;max-width:46ch;color:rgba(244,239,232,.84)}
-#show .h2{font-size:clamp(42px,7.6vw,128px)}
-#show .h2 .ln:last-child>span{white-space:nowrap}
+#show .note,#show .note-sub{margin:12px 0 0;max-width:46ch;text-align:left}
+#show .note-sub{margin:6px 0 0;color:rgba(244,239,232,.84)}
+#show .h2{font-size:clamp(34px,8.2vw,108px);max-width:100%}
+#show .h2 .ln>span{white-space:nowrap}
 .vibe em{font-style:normal;color:var(--peach)}
 
 .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
@@ -222,7 +224,7 @@ button{font:inherit}
 .lch.sp{width:.28em}
 .lword,.kword{display:inline-block;white-space:nowrap}
 .htitle{position:relative;overflow-x:clip}
-.hwat{position:absolute;left:-.02em;top:-.38em;font:800 clamp(92px,22vw,220px)/.75 var(--f-d);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(244,239,232,.14);pointer-events:none;z-index:0;user-select:none;white-space:nowrap}
+.hwat{position:absolute;left:-.02em;top:.16em;font:800 clamp(92px,22vw,220px)/.75 var(--f-d);letter-spacing:-.07em;color:rgba(42,240,207,.05);-webkit-text-stroke:1.25px rgba(42,240,207,.34);pointer-events:none;z-index:0;user-select:none;white-space:nowrap}
 .hsweep{position:absolute;top:0;bottom:0;left:0;width:30%;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,138,91,.4),rgba(42,240,207,.45),transparent);mix-blend-mode:screen;opacity:0;transform:translate3d(-130%,0,0);will-change:transform,opacity}
 .hglow{position:absolute;inset:-10% -6%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 28% 45%,rgba(255,138,91,.2),rgba(42,240,207,.08) 46%,transparent 70%);opacity:0;will-change:opacity}
 .hline{display:block;height:1px;width:min(11.5rem,46%);margin:clamp(12px,1.6vw,20px) 0 0;background:linear-gradient(90deg,var(--peach),var(--teal),transparent);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
@@ -334,7 +336,9 @@ button{font:inherit}
 .close-vid{z-index:1}
 .close-poster{z-index:0}
 .close-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,9,.58) 0%,rgba(6,6,9,.28) 36%,rgba(6,6,9,.5) 62%,rgba(6,6,9,.46) 82%,rgba(6,6,9,.35) 100%)}
-.close-inner{position:relative;z-index:3;padding:clamp(40px,7vw,88px) var(--pad) clamp(20px,3vw,36px);max-width:min(1100px,92vw)}
+.close-inner{position:relative;z-index:3;padding:clamp(40px,7vw,88px) var(--pad) clamp(20px,3vw,36px);max-width:min(1100px,92vw);overflow:hidden}
+.close-inner .hwat{position:absolute;left:-.06em;top:clamp(36px,6vw,80px);z-index:0;font-size:clamp(140px,28vw,300px);line-height:.7}
+.close-inner .kick,.close-inner h2,.close-inner .close-cta{position:relative;z-index:2}
 .close h2{font:800 clamp(32px,5.4vw,84px)/.94 var(--f-d);letter-spacing:-.045em;margin:0 0 26px;max-width:18ch;text-wrap:balance;text-shadow:0 2px 24px rgba(6,6,9,.75)}
 .close h2 em{font-style:normal;color:var(--peach);-webkit-text-stroke:2px rgba(42,240,207,.95);paint-order:stroke fill;text-shadow:0 1px 1px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.75),0 0 16px rgba(0,0,0,.85)}
 .close .kick{color:#fff8ef}
@@ -500,6 +504,7 @@ button{font:inherit}
     </div>
     </div>
     <div class="h-b" aria-hidden="true">
+      <span class="hwat" aria-hidden="true">00</span>
       <p class="kick mono"><b>(00)</b> Atlanta · metro-wide · online</p>
       <p class="sb"><span>Online.</span></p>
       <p class="sb"><span>Every other week.</span></p>
@@ -545,7 +550,7 @@ button{font:inherit}
   <div class="blk">
     <p class="kick mono">Why join</p>
     <ul class="why">
-      <li class="word-rev" data-r><strong>Meet your people</strong> The folks who actually run and build personal AI bots and agents — all levels, online, from the 404.</li>
+      <li class="word-rev" data-r><strong>Meet your people</strong> The folks who actually run and build personal AI bots and agents — all levels, online, from the 770.</li>
       <li class="word-rev" data-r data-d=".08"><strong>Show your work</strong> Hands-on show-and-tell, not lectures. Camera optional. Rough edges welcome.</li>
       <li class="word-rev" data-r data-d=".16"><strong>Get a hand</strong> Help threads and a Discord for questions between show-and-tells.</li>
       <li class="word-rev" data-r data-d=".24"><strong>Stay in the room</strong> Fellowship that doesn't end when the call does.</li>
@@ -560,7 +565,7 @@ button{font:inherit}
 
 <section class="sec expect-sec" id="show">
   <p class="kick mono"><b>(02)</b> The first gathering</p>
-  <h2 class="h2" data-r="ln"><span class="ln"><span>The Discord</span></span><span class="ln"><span>Show &amp; Tell</span></span></h2>
+  <h2 class="h2" data-r="ln"><span class="ln"><span>The Discord</span></span><span class="ln"><span>Show &amp;</span></span><span class="ln"><span>Tell</span></span></h2>
   <p class="note mono" data-r>Every other week. Mon, Dec 21 · 5:30–6:30 PM ET · Online on Discord.</p>
   <p class="note-sub mono" data-r data-d=".06">Alpharetta to East Atlanta, no traffic required.</p>
   <!-- <p class="date-cta" data-r data-d=".1"><a class="btn alt" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a></p> -->
@@ -570,7 +575,7 @@ button{font:inherit}
   </div>
   <div class="term-card neon grainy" data-r>
     <div class="term" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i><span>#general — atlbotz</span></div><div class="term-body"><noscript><p><span class="g">$ </span>atlbotz --status
-<span class="q">&gt; </span>crew: assembling in the 404
+<span class="q">&gt; </span>crew: assembling in the 678
 <span class="q">&gt; </span>first show-and-tell: Mon Dec 21 · 5:30 PM ET
 <!-- <span class="q">&gt; </span>discord: join the crew -->
 <span class="g">$ </span><span class="caret free">FREE</span></p></noscript></div></div>
@@ -580,7 +585,7 @@ button{font:inherit}
     <a class="btn" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
     <a class="btn alt" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
   </div> -->
-  <p class="vibe word-rev" data-r>Sweet-tea hospitality. Zero gatekeeping. <em>Built in the 404.</em></p>
+  <p class="vibe word-rev" data-r>Sweet-tea hospitality. Zero gatekeeping. <em>Built in the 678.</em></p>
 </section>
 
 <!-- <section class="sec join" id="join">
@@ -624,6 +629,7 @@ button{font:inherit}
   <video id="closeVid" class="close-vid" muted loop playsinline preload="none" poster="assets/flyover-poster.webp"></video>
   <div class="close-scrim" aria-hidden="true"></div>
   <div class="close-inner">
+    <span class="hwat" aria-hidden="true">03</span>
     <p class="kick mono"><b>(03)</b> The 404</p>
     <h2>United we're <em>stronger</em> than any of us alone.</h2>
     <div class="close-cta">
@@ -733,7 +739,7 @@ const tagStage=$('.stage');if(tagStage){tagStage.addEventListener('pointerdown',
 },{passive:true});}
 
 const revs=$$('[data-r]').map(el=>{const ln=el.dataset.r==='ln',sp=$$('.ln>span',el);return{el,ln,d:+(el.dataset.d||0),t0:null,done:false,sp,pil:el.classList.contains('pil'),kick:el.classList.contains('kick')}});
-$$('[data-r="ln"]').forEach(el=>{el.classList.add('htitle');const sec=el.closest('.sec'),b=sec&&sec.querySelector('.kick b'),num=b?(b.textContent||'').replace(/[()]/g,'').trim():'';if(num){const w=D.createElement('span');w.className='hwat';w.setAttribute('aria-hidden','true');w.textContent=num;el.insertBefore(w,el.firstChild)}const sw=D.createElement('span');sw.className='hsweep';sw.setAttribute('aria-hidden','true');el.appendChild(sw);const gl=D.createElement('span');gl.className='hglow';gl.setAttribute('aria-hidden','true');el.appendChild(gl);const hl=D.createElement('div');hl.className='hline';hl.setAttribute('aria-hidden','true');const hd=D.createElement('p');hd.className='hdata mono';hd.setAttribute('aria-hidden','true');hd.dataset.c=(num?num+'  ·  ':'')+'ATL  ·  404  ·  ONLINE';hd.textContent=hd.dataset.c;el.after(hd);hd.before(hl)});
+$$('[data-r="ln"]').forEach(el=>{el.classList.add('htitle');const sec=el.closest('.sec'),b=sec&&sec.querySelector('.kick b'),num=b?(b.textContent||'').replace(/[()]/g,'').trim():'';if(num){const w=D.createElement('span');w.className='hwat';w.setAttribute('aria-hidden','true');w.textContent=num;el.insertBefore(w,el.firstChild)}const sw=D.createElement('span');sw.className='hsweep';sw.setAttribute('aria-hidden','true');el.appendChild(sw);const gl=D.createElement('span');gl.className='hglow';gl.setAttribute('aria-hidden','true');el.appendChild(gl);const hl=D.createElement('div');hl.className='hline';hl.setAttribute('aria-hidden','true');const hd=D.createElement('p');hd.className='hdata mono';hd.setAttribute('aria-hidden','true');hd.dataset.c=(num?num+'  ·  ':'')+'ATL  ·  '+(num==='01'?'770':num==='02'?'678':'404')+'  ·  ONLINE';hd.textContent=hd.dataset.c;el.after(hd);hd.before(hl)});
 for(const o of revs){if(!o.ln)continue;o.sweep=$('.hsweep',o.el);o.glow=$('.hglow',o.el);o.wat=$('.hwat',o.el);o.hline=o.el.nextElementSibling&&o.el.nextElementSibling.classList.contains('hline')?o.el.nextElementSibling:null;o.hdata=o.hline?o.hline.nextElementSibling:null}
 const kicks=$$('.kick').map(el=>{const lab=D.createElement('span');lab.className='kick-lab';while(el.firstChild)lab.appendChild(el.firstChild);el.appendChild(lab);const chars=[];const wrap=n=>{if(n.nodeType===3){const fr=D.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){fr.appendChild(D.createTextNode(part));return}const word=D.createElement('span');word.className='kword';for(const ch of part){const s=D.createElement('span');s.className='kch';s.dataset.c=ch;s.textContent=ch;word.appendChild(s);chars.push(s)}fr.appendChild(word)});n.replaceWith(fr)}else if(n.nodeType===1&&!n.classList.contains('kch')&&!n.classList.contains('kword')){[...n.childNodes].forEach(wrap)}};[...lab.childNodes].forEach(wrap);return{el,chars,t0:null,done:false}});
 const spring=t=>t>=1?1:1-Math.exp(-8*t)*Math.cos(10*t);
@@ -761,7 +767,7 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;pin=true;if(e.point
 D.addEventListener('pointerleave',()=>{pin=false});
 addEventListener('pointerover',e=>{hovEl=e.target.closest&&e.target.closest('a,button,.card,input')},{passive:true});
 
-const TERM=[['g','$ '],['','atlbotz --status\n'],['q','> '],['','crew: assembling in the 404\n'],['q','> '],['','first show-and-tell: Mon Dec 21 · 5:30 PM ET\n'],/* ['q','> '],['','discord: join the crew\n'], */['g','$ ']];
+const TERM=[['g','$ '],['','atlbotz --status\n'],['q','> '],['','crew: assembling in the 678\n'],['q','> '],['','first show-and-tell: Mon Dec 21 · 5:30 PM ET\n'],/* ['q','> '],['','discord: join the crew\n'], */['g','$ ']];
 function atlShowTell(now){
   now=now==null?Date.now():now;
   const TZ='America/New_York';
@@ -840,7 +846,8 @@ function boot(){
 }
 D.addEventListener('visibilitychange',()=>{syncSky();syncClose()});
 
-function layout(){vw=innerWidth;vh=innerHeight;fitMark();fitFoot();measureMq();labelTags();fitShot();azFit()}
+function fitShow(){const h=$('#show .h2');if(!h)return;const lines=[...h.querySelectorAll('.ln>span')];if(!lines.length)return;h.style.fontSize='';const fs=parseFloat(getComputedStyle(h).fontSize)||40;const maxW=h.clientWidth||(h.parentElement&&h.parentElement.clientWidth)||innerWidth;const widest=Math.max(...lines.map(s=>s.getBoundingClientRect().width),0);if(widest>maxW&&widest>0)h.style.fontSize=(fs*maxW/widest)*.98+'px'}
+function layout(){vw=innerWidth;vh=innerHeight;fitMark();fitFoot();measureMq();labelTags();fitShot();azFit();fitShow()}
 addEventListener('resize',()=>{layout()});
 D.fonts.ready.then(layout);D.fonts.addEventListener&&D.fonts.addEventListener('loadingdone',()=>layout());
 {const t0=performance.now();const want=['Syne','Space Grotesk','JetBrains Mono'];
@@ -857,7 +864,7 @@ function placeTags(k,overHero){
   if(FINE&&!MOB()&&want&&!hoverLock){let best=null,bd=150;TAGS.forEach(t=>{const r=t.el.getBoundingClientRect();const d=Math.hypot(mx-(r.left),my-(r.top));if(d<bd){bd=d;best=t.k}});if(best!==hotTag){hotTag=best;labelTags()}}
   const st=stage?stage.getBoundingClientRect():null;
   const navEl=document.querySelector('nav');const navBot=navEl?navEl.getBoundingClientRect().bottom:64;
-  TAGS.forEach(t=>{const on=hotTag===t.k;const o=want?(on?1:0.9):0;let vx=t.nx,px=0,py=0;if(t.probe&&st){const r=t.probe.getBoundingClientRect();px=r.left-st.left;py=r.top-st.top;vx=st.width?px/st.width:t.nx;t.el.style.left=px.toFixed(1)+'px';t.el.style.top=py.toFixed(1)+'px'}else{t.el.style.left=(t.nx*100).toFixed(3)+'%';t.el.style.top=(t.ny*100).toFixed(3)+'%'}t.el.style.opacity=o;t.el.style.visibility=o>0.02?'':'hidden';t.el.classList.toggle('l',vx>0.58);t.el.classList.toggle('on',on);t.el.classList.remove('dn','shy');t.el.style.setProperty('--lift',(MOB()?(t.lm||t.l):t.l)+'px')});
+  TAGS.forEach(t=>{const on=hotTag===t.k;const o=want?(on?1:0.9):0;let vx=t.nx,px=0,py=0;if(t.probe&&st){const r=t.probe.getBoundingClientRect();px=r.left-st.left;py=r.top-st.top;vx=st.width?px/st.width:t.nx;t.el.style.transform='translate3d('+px.toFixed(1)+'px,'+py.toFixed(1)+'px,0)'}else{const sw=st&&st.width||innerWidth,sh=st&&st.height||innerHeight;t.el.style.transform='translate3d('+(t.nx*sw).toFixed(1)+'px,'+(t.ny*sh).toFixed(1)+'px,0)'}t.el.style.opacity=o;t.el.style.visibility=o>0.02?'':'hidden';t.el.classList.toggle('l',vx>0.58);t.el.classList.toggle('on',on);t.el.classList.remove('dn','shy');t.el.style.setProperty('--lift',(MOB()?(t.lm||t.l):t.l)+'px')});
   TAGS.forEach(t=>{if(+t.el.style.opacity<=0.02)return;const r=t.el.getBoundingClientRect();if(r.left<-20||r.left>innerWidth+20||r.top>innerHeight+20||r.top<-40){t.el.style.opacity=0;t.el.style.visibility='hidden'}});
   if(vw<=1023)TAGS.forEach(t=>{if(+t.el.style.opacity<=0.02)return;const r=t.el.getBoundingClientRect();const dot={left:r.left-10,right:r.left+10,top:r.top-10,bottom:r.top+10};if(typ.some(b=>hit(dot,b,8))){t.el.style.opacity=0;t.el.style.visibility='hidden'}});
   TAGS.forEach(t=>{if(+t.el.style.opacity<=0.02)return;const r=t.el.getBoundingClientRect();if(t.ny>0.5||r.top<navBot+36)t.el.classList.add('dn')});
@@ -876,9 +883,9 @@ function tick(dt){
   if(!introDone){const k=clamp(clock/1.85);const kk=worldReady?k:Math.min(k,.9);introN.textContent=String(Math.round(eio(kk)*100)).padStart(3,'0');introB.style.transform=`scaleX(${eio(kk)})`;if(kk>=1&&introOut===null)introOut=clock;if(introOut!==null){const t=clamp((clock-introOut)/1.25);intro.style.transform=`translate3d(0,${-eio(t)*100}%,0)`;if(t>.35&&scrT0===null&&!scrDone)scrT0=clock;if(t>=1){intro.remove();introDone=true}}}
   else if(scrT0===null&&!scrDone)scrT0=clock;
   if(scrT0!==null){const T=clock-scrT0;chs.forEach((o,i)=>{const st=i*.16,en=st+.85+(i%3)*.14;if(T<st){o.el.style.opacity=0}else if(T<en){o.el.style.opacity=1;o.el.textContent=GLY[(Math.floor(T*10)*7+i*13)%GLY.length];o.el.classList.add('scr')}else{o.el.style.opacity=1;o.el.textContent=o.c;o.el.classList.remove('scr')}});if(T>2.9){scrT0=null;scrDone=true}}
-  const hr=hero.getBoundingClientRect(),span=Math.max(1,hero.offsetHeight-vh),hp=clamp(-hr.top/span);
-  const heroVis=hr.bottom>0;
-  heroS=RM?hp:damp(heroS,heroVis?hp:1,2.05,dt);
+  const span=Math.max(1,(hero.offsetHeight||0)-vh),hp=clamp(sy/span);
+  const heroVis=sy<span+vh;
+  heroS=RM?hp:damp(heroS,heroVis?hp:1,1.15,dt);
   syncSky();
   if(!RM){
     const out=ss(.12,.44,heroS);ha.style.opacity=1-out;ha.style.transform=`translate3d(0,${-out*110}px,0)`;ha.style.visibility=out>.995?'hidden':'visible';
@@ -887,7 +894,7 @@ function tick(dt){
     const hb=ss(.28,.40,heroS)*(1-ss(.88,.96,heroS));
     hbK.style.opacity=hb;hbK.style.transform=`translate3d(0,${((1-hb)*-18).toFixed(1)}px,0)`;hbK.style.visibility=hb<.02?'hidden':'visible';
     progB.style.transform=`scaleY(${heroS})`;progV.textContent=String(Math.round(heroS*100)).padStart(3,'0');
-    if(!RM){const tx=pin?(mx/vw-.5):0,ty=pin?(my/vh-.5):0;pmx=damp(pmx,tx,8,dt);pmy=damp(pmy,ty,8,dt);const P=Math.min(vw,vh),phone=MOB(),ks=heroS,kx=ks*P,ky=ks*P,roll=phone?2:3;
+    if(!RM){const tx=pin?(mx/vw-.5):0,ty=pin?(my/vh-.5):0;pmx=damp(pmx,tx,5.5,dt);pmy=damp(pmy,ty,5.5,dt);const P=Math.min(vw,vh),phone=MOB(),ks=heroS,kx=ks*P,ky=ks*P,roll=phone?2:3;
       let fx,fy,fsc,fr;
       if(phone){
         setLy(lys.sky,pmx*P*.015-kx*.02,pmy*P*.01-ky*.16,1+ks*.10,-.25*ks);
