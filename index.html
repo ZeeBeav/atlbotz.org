@@ -289,11 +289,12 @@ button{font:inherit}
 .caret{display:inline-block;width:8px;height:15px;background:var(--peach);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 .caret.free{width:auto;height:auto;background:none;color:var(--peach);margin-left:0;vertical-align:baseline}
 @keyframes blink{50%{opacity:0}}
-.foot{position:relative;z-index:2;background:var(--bg);padding:clamp(30px,3.8vw,54px) var(--pad) 22px;border-top:1px solid var(--line);overflow:hidden}
-.fmark{margin:0 0 36px;line-height:.8}
+.foot{position:relative;z-index:4;background:transparent;padding:0 var(--pad) 18px;border:0;margin-top:calc(-1 * clamp(96px,15vw,180px));overflow-x:hidden}
+.fmark{margin:0 0 16px;line-height:.8;filter:drop-shadow(0 2px 12px rgba(0,0,0,.55))}
 .fmark span{display:inline-block;font:800 100px/.8 var(--f-d);letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,138,91,.6);background:linear-gradient(100deg,transparent 35%,rgba(255,138,91,.95) 46%,rgba(42,240,207,.9) 54%,transparent 65%) var(--sx,120%) 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
-.frow{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;color:var(--dim)}
-.frow b{color:var(--ink);font-weight:500}
+.frow{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;color:rgba(244,239,232,.78);text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.85)}
+.frow span,.frow a{white-space:normal}
+.frow b{color:#fff8ef;font-weight:500}
 .cur{position:fixed;left:0;top:0;z-index:110;pointer-events:none;opacity:0;transition:opacity .4s}
 .cur-vis .cur{opacity:1}
 .cur>div{position:fixed;left:0;top:0;border-radius:50%;will-change:transform}
@@ -316,12 +317,14 @@ button{font:inherit}
 .close-poster,.close-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .close-vid{z-index:1}
 .close-poster{z-index:0}
-.close-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,9,.58) 0%,rgba(6,6,9,.28) 38%,rgba(6,6,9,.5) 68%,rgba(6,6,9,.92) 100%)}
-.close-inner{position:relative;z-index:3;padding:clamp(40px,7vw,88px) var(--pad) clamp(48px,8vw,100px);max-width:min(920px,92vw)}
-.close h2{font:800 clamp(44px,8vw,120px)/.88 var(--f-d);letter-spacing:-.055em;margin:0 0 22px;text-shadow:0 2px 24px rgba(6,6,9,.75)}
+.close-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,9,.58) 0%,rgba(6,6,9,.28) 36%,rgba(6,6,9,.5) 62%,rgba(6,6,9,.46) 82%,rgba(6,6,9,.35) 100%)}
+.close-inner{position:relative;z-index:3;padding:clamp(40px,7vw,88px) var(--pad) clamp(150px,22vw,250px);max-width:min(1100px,92vw)}
+.close h2{font:800 clamp(32px,5.4vw,84px)/.94 var(--f-d);letter-spacing:-.045em;margin:0 0 26px;max-width:18ch;text-wrap:balance;text-shadow:0 2px 24px rgba(6,6,9,.75)}
 .close h2 em{font-style:normal;color:var(--peach);text-shadow:0 0 50px rgba(255,138,91,.45)}
 .close .kick{color:#fff8ef}
-.close-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.close-cta{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px 28px}
+.close-act{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:min(360px,100%)}
+.close-cap{margin:0;max-width:34ch;font:500 clamp(13px,1.15vw,15px)/1.4 var(--f-b);color:#fff8ef;text-shadow:0 1px 2px #000,0 2px 14px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.7)}
 .grain{position:fixed;inset:-120px;z-index:90;pointer-events:none;background-image:var(--noise);background-size:170px;opacity:.06}
 .still .nav,.still .h-a,.still .h-b,.still .hud,.still .prog,.still .shade,.still .cur,.still .grain,.still .atoz{display:none!important}
 .js [data-r]:not([data-r="ln"]){opacity:0;transform:translateY(52px)}
@@ -338,7 +341,8 @@ button{font:inherit}
  .lede{font-size:15px;line-height:1.34;max-width:none}
  .h-meta{font-size:clamp(12px,3.3vw,15px);font-weight:700;letter-spacing:.04em;gap:6px;white-space:normal;padding:6px 8px}
  .h-cta,.h-cta .btn{width:100%}
- .close-cta,.close-cta .btn{width:100%}
+ .close-cta,.close-act,.close-act .btn{width:100%;max-width:none}
+ .close h2{max-width:none;font-size:clamp(32px,9.2vw,44px)}
  .pillars{grid-template-columns:1fr}.note{text-align:left}
  .tag span{font-size:8px;padding:5px 6px;letter-spacing:.1em}
  .h2 sup{top:1em}
@@ -578,7 +582,7 @@ button{font:inherit}
   </div>
  -->
 </section>
-<section class="close" id="close" aria-label="See you in the 404">
+<section class="close" id="close" aria-label="United we're stronger than any of us alone.">
   <!-- Closing flyover: "Drone Shot of Downtown Atlanta at Sunrise" by K, July 2025.
        https://www.pexels.com/video/drone-shot-of-downtown-atlanta-at-sunrise-33134653/
        Pexels License (free for commercial use): https://www.pexels.com/license/ -->
@@ -587,10 +591,16 @@ button{font:inherit}
   <div class="close-scrim" aria-hidden="true"></div>
   <div class="close-inner">
     <p class="kick mono"><b>(03)</b> The 404</p>
-    <h2>See you in the <em>404.</em></h2>
+    <h2>United we're <em>stronger</em> than any of us alone.</h2>
     <div class="close-cta">
-      <a class="btn" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
-      <a class="btn alt" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+      <div class="close-act">
+        <a class="btn" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+        <p class="close-cap">Save your seat and get reminders for every meetup.</p>
+      </div>
+      <div class="close-act">
+        <a class="btn alt" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
+        <p class="close-cap">Jump into the conversation between show-and-tells: questions, builds and help.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -598,7 +608,7 @@ button{font:inherit}
 
 <footer class="foot">
   <p class="fmark"><span><a href="http://atlbotz.org/">ATLBOTZ.ORG</a></span></p>
-  <div class="frow mono"><span><b>AtlBotZ.org</b> — Atlanta, GA</span><span>Made by humans (and a few bots)</span><span>ATL · 404 · ONLINE</span><span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)</span><span>Drone footage: <a href="https://www.pexels.com/video/drone-shot-of-downtown-atlanta-at-sunrise-33134653/">K</a> / Pexels</span><a href="#top">Back to top ↑</a></div>
+  <div class="frow mono"><span>ATL · 404 / 470 / 678 / 770 / 943 · ONLINE</span><span>Made by humans (and a few bots)</span><span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)</span><span>Drone footage: <a href="https://www.pexels.com/video/drone-shot-of-downtown-atlanta-at-sunrise-33134653/">K</a> / Pexels</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
 <div class="cur" aria-hidden="true"><div class="c-glow"></div><div class="c-ring"></div><div class="c-dot"></div></div>
