@@ -445,7 +445,11 @@ button{font:inherit}
       <p class="word-rev">The room we actually live in — swap builds, ask questions, and keep the fellowship going between show-and-tells.</p>
       <a class="btn mag" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a>
     </div>
-    <div class="term" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i><span>#general — atlbotz</span></div><div class="term-body"></div></div>
+    <div class="term" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i><span>#general — atlbotz</span></div><div class="term-body"><noscript><p><span class="g">$ </span>atlbotz --status
+<span class="q">&gt; </span>crew: assembling in the 404
+<span class="q">&gt; </span>first show-and-tell: Mon Dec 21 · 5:30 PM ET
+<span class="q">&gt; </span>discord: join the crew
+<span class="g">$ </span></p></noscript></div></div>
   </div>
 </section>
 </main>
@@ -533,7 +537,31 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;pin=true;if(e.point
 D.addEventListener('pointerleave',()=>{pin=false});
 addEventListener('pointerover',e=>{hovEl=e.target.closest&&e.target.closest('a,button,.card,input')},{passive:true});
 
-const TERM=[['g','$ '],['','atlbotz --status\n'],['q','> '],['','crew: assembling in the 404\n'],['q','> '],['','show-and-tell: every other week\n'],['q','> '],['','discord: join the crew\n'],['g','$ ']];
+const TERM=[['g','$ '],['','atlbotz --status\n'],['q','> '],['','crew: assembling in the 404\n'],['q','> '],['','first show-and-tell: Mon Dec 21 · 5:30 PM ET\n'],['q','> '],['','discord: join the crew\n'],['g','$ ']];
+function atlShowTell(now){
+  now=now==null?Date.now():now;
+  const TZ='America/New_York';
+  const off=ms=>{
+    const n=new Intl.DateTimeFormat('en-US',{timeZone:TZ,timeZoneName:'shortOffset',hour:'numeric'}).formatToParts(new Date(ms)).find(p=>p.type==='timeZoneName')?.value||'';
+    const m=n.match(/([+-])(\d{1,2})(?::(\d{2}))?/);
+    return m?(m[1]==='-'?-1:1)*(+m[2]*60+(+(m[3]||0))):-300;
+  };
+  const et=(y,mo,d,h,mi)=>Date.UTC(y,mo-1,d,h,mi,0)-off(Date.UTC(y,mo-1,d,h,mi,0))*6e4;
+  let y=2026,mo=12,d=21,first=true;
+  for(let i=0;i<400;i++){
+    if(now<et(y,mo,d,18,30)){
+      const parts=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric'}).formatToParts(new Date(et(y,mo,d,17,30)));
+      const g=ty=>parts.find(p=>p.type===ty).value;
+      return `${first?'first':'next'} show-and-tell: ${g('weekday')} ${g('month')} ${g('day')} · 5:30 PM ET`;
+    }
+    first=false;d+=14;
+    const dim=new Date(Date.UTC(y,mo,0)).getUTCDate();
+    if(d>dim){d-=dim;mo++;if(mo>12){mo=1;y++}}
+  }
+  return 'first show-and-tell: Mon Dec 21 · 5:30 PM ET';
+}
+TERM[5][1]=atlShowTell()+'\n';
+if(typeof CAP!=='undefined'&&CAP)window.__atlShowTell=atlShowTell;
 const termEl=$('.term-body'),tbox=$('.tbox');let termN=-1;
 function renderTerm(n){let left=n,html='';for(const[c,t]of TERM){if(left<=0)break;const s=t.slice(0,left);left-=t.length;html+=c?`<span class="${c}">${s}</span>`:s}termEl.innerHTML='<p>'+html+'<span class="caret"></span></p>'}
 const termTotal=TERM.reduce((s,[,t])=>s+t.length,0);
