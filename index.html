@@ -69,16 +69,26 @@ button{font:inherit}
 .shade{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(0deg,rgba(6,6,9,1) 0%,rgba(6,6,9,.9) 7%,rgba(6,6,9,.62) 24%,rgba(6,6,9,0) 50%),linear-gradient(180deg,rgba(6,6,9,.6) 0%,rgba(6,6,9,0) 15%),radial-gradient(ellipse 58% 46% at 14% 16%,rgba(6,6,9,.48),transparent 72%)}
 .hud{position:absolute;inset:0;pointer-events:none;z-index:3}
 .hud-overlay{position:absolute;inset:0;z-index:8;pointer-events:none}
-.tag{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity;z-index:2}
+.tag{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity;z-index:2;--lift:72px}
 .tag i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 16px var(--teal),0 0 5px #fff;opacity:.95;pointer-events:auto;cursor:pointer;animation:tagPulse 2.1s ease-in-out infinite}
 .tag i::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(42,240,207,.55)}
 @keyframes tagPulse{0%,100%{box-shadow:0 0 8px var(--teal),0 0 3px #fff;transform:scale(1)}50%{box-shadow:0 0 20px var(--teal),0 0 8px #fff;transform:scale(1.28)}}
-.tag s{position:absolute;left:0;top:calc(-1 * var(--lift));width:1px;height:var(--lift);background:linear-gradient(0deg,rgba(42,240,207,.95),rgba(42,240,207,.15))}
-.tag span{position:absolute;left:10px;top:calc(-1 * var(--lift) - 10px);white-space:nowrap;font:500 10px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:7px 9px;background:rgba(6,6,9,.6);border:1px solid rgba(42,240,207,.35);border-radius:4px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.tag.l span{left:auto;right:10px}
-.tag.dn s{top:0;background:linear-gradient(180deg,rgba(42,240,207,.95),rgba(42,240,207,.15))}
-.tag.dn span{top:calc(var(--lift) + 2px)}
-.tag span{display:flex;flex-direction:column;align-items:flex-start;gap:4px;opacity:0}.tag.l span{align-items:flex-end}.tag span em{font-style:normal;color:var(--teal);margin:0;letter-spacing:.1em;font-size:9px}.tag.on i,.tag.hot i{animation:none;opacity:1;width:14px;height:14px;left:-7px;top:-7px;box-shadow:0 0 24px var(--teal),0 0 8px #fff,0 0 42px rgba(42,240,207,.7);transform:scale(1)}.tag.on i::after,.tag.hot i::after{inset:-11px;border-width:2px;border-color:rgba(42,240,207,.95)}.tag.on span,.tag.hot span{opacity:1}.tag.shy span,.tag.shy s{opacity:0!important}
+.tag s{position:absolute;left:0;top:calc(-1 * var(--lift));width:1px;height:var(--lift);background:linear-gradient(0deg,rgba(42,240,207,.95),rgba(42,240,207,.12));opacity:0;transform-origin:bottom center;transform:scaleY(.25);transition:opacity .35s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.tag-lab{position:absolute;left:16px;top:-6px;font:600 9px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,248,239,.78);text-shadow:0 1px 2px #000,0 0 10px rgba(0,0,0,.9);white-space:nowrap;pointer-events:none;opacity:.9;transition:opacity .25s ease}
+.tag.l .tag-lab{left:auto;right:16px;text-align:right}
+.tag span{position:absolute;left:14px;top:calc(-1 * var(--lift) - 12px);width:max-content;max-width:min(252px,calc(100vw - 28px));white-space:normal;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px 13px;color:var(--ink);background:rgba(6,6,9,.82);border:1px solid rgba(42,240,207,.42);border-radius:8px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 32px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .35s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.tag.l span{left:auto;right:14px}
+.tag.dn s{top:0;background:linear-gradient(180deg,rgba(42,240,207,.95),rgba(42,240,207,.12));transform-origin:top center}
+.tag.dn span{top:calc(var(--lift) + 8px);transform:translateY(-8px)}
+.tag span strong{font:700 14px/1.15 var(--f-b);letter-spacing:-.015em;color:#fff8ef;text-shadow:0 1px 2px #000}
+.tag span small{font:600 10px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.tag span em{font:500 12px/1.4 var(--f-b);font-style:normal;color:rgba(255,248,239,.84);letter-spacing:.005em}
+.tag.on i,.tag.hot i{animation:none;opacity:1;width:14px;height:14px;left:-7px;top:-7px;box-shadow:0 0 24px var(--teal),0 0 8px #fff,0 0 42px rgba(42,240,207,.7);transform:scale(1)}
+.tag.on i::after,.tag.hot i::after{inset:-11px;border-width:2px;border-color:rgba(42,240,207,.95)}
+.tag.on span,.tag.hot span{opacity:1;transform:translateY(0)}
+.tag.on s,.tag.hot s{opacity:1;transform:scaleY(1)}
+.tag.on .tag-lab,.tag.hot .tag-lab{opacity:0}
+.tag.shy span,.tag.shy s,.tag.shy .tag-lab{opacity:0!important}
 .h-a{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,4.5vh,48px);z-index:6;will-change:transform,opacity}
 .hero-type{display:contents}
 .h-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff8ef;margin-bottom:clamp(8px,1.4vh,16px);font-size:clamp(18px,4.6vw,22px);font-weight:700;letter-spacing:.1em;text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.75);padding:7px 12px;background:rgba(6,6,9,.58);border-radius:6px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -354,10 +364,11 @@ button{font:inherit}
  .tag span{font-size:8px;padding:5px 6px;letter-spacing:.1em}
  .h2 sup{top:1em}
 }
-@media (max-width:1024px){
- .tag span em{display:none!important}
- .tag span{font-size:8px;padding:5px 6px;letter-spacing:.1em;gap:0}
- .tag.on span em,.tag.hot span em{display:block!important;font-size:8px}
+@media (max-width:1023px){
+ .tag-lab{display:none}
+ .tag span{max-width:min(226px,calc(100vw - 28px));padding:10px 12px}
+ .tag span strong{font-size:13px}
+ .tag span em{font-size:11px}
 }
 @media (max-width:1023px){
  .hero-type{display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:absolute;inset:0;z-index:6;padding:76px var(--pad) 16px;pointer-events:none;overflow:hidden}
@@ -376,6 +387,7 @@ button{font:inherit}
  .close-vid{display:none!important}
  .cmap-glow{display:none!important}
  .tag i{animation:none!important}
+ .tag span,.tag s,.tag-lab{transition:none!important;transform:none!important}
  .cue b::after,.caret,.spin,.nav-links a::before{animation:none}
  .js [data-r]:not([data-r="ln"]),.js [data-r="ln"] .ln>span,.js [data-r="ln"] .lch{opacity:1!important;transform:none!important}
  .js .hline{transform:none!important}
@@ -684,24 +696,26 @@ const mqs=$$('.mq').map((el,i)=>{el.innerHTML=el.innerHTML.repeat(4);return{el,x
 const measureMq=()=>mqs.forEach(m=>m.w=m.el.scrollWidth/2);
 
 const TAGS=[
-  {k:'equitable',t:'Equitable Building',s:'Equitable',c:'100 Peachtree, 1968 — the city\'s first modern office tower',l:56,lm:64,ph:1,nx:0.128,ny:0.36,layer:'far'},
-  {k:'peachtree191',t:'191 Peachtree Tower',s:'191 Peachtree',c:'Philip Johnson, 1992 — downtown\'s floodlit white tower',l:60,lm:72,ph:1,nx:0.175,ny:0.28,layer:'far'},
-  {k:'truist',t:'Truist Plaza',s:'Truist Plaza',c:'871 ft · 1992 — the stepped crown',l:68,lm:80,ph:1,nx:0.345,ny:0.25,layer:'far'},
-  {k:'westin',t:'Westin Peachtree Plaza',s:'Westin',c:'73-story glass cylinder, 1976, John Portman',l:64,lm:80,ph:1,nx:0.41,ny:0.28,layer:'towers'},
-  {k:'boa',t:'Bank of America Plaza',s:'BofA Plaza',c:'1,023 ft — tallest in the Southeast, 1992',l:72,lm:96,ph:1,nx:0.822,ny:0.22,layer:'towers'},
-  {k:'connector',t:'Downtown Connector',s:'I-75 / I-85',c:'I-75 and I-85 together through downtown',l:52,lm:60,ph:1,nx:0.64,ny:0.76,layer:'fore'}
+  {k:'equitable',t:'Equitable Building',s:'Equitable',h:'453 ft',y:'1968',c:'Atlanta\'s first International-style office tower. The EQUITABLE letters came down in 2017 for Georgia\'s Own.',l:86,lm:72,ph:1,nx:0.128,ny:0.36,layer:'far'},
+  {k:'gp',t:'Georgia-Pacific Tower',s:'Georgia-Pacific',h:'697 ft',y:'1981',c:'Pink-granite headquarters, by Skidmore, Owings & Merrill.',l:90,lm:80,ph:1,nx:0.168,ny:0.30,layer:'far'},
+  {k:'peachtree191',t:'191 Peachtree Tower',s:'191 Peachtree',h:'770 ft',y:'1990',c:'Philip Johnson\'s postmodern landmark, capped with twin classical crowns.',l:96,lm:88,ph:1,nx:0.345,ny:0.25,layer:'far'},
+  {k:'westin',t:'Westin Peachtree Plaza',s:'Westin',h:'723 ft',y:'1976',c:'John Portman\'s glass cylinder. The Sun Dial still turns on top — the highest public view in the city.',l:92,lm:84,ph:1,nx:0.41,ny:0.28,layer:'towers'},
+  {k:'pcc',t:'Peachtree Center',s:'Peachtree Center',h:'From 1965',y:'',c:'John Portman\'s skybridge city: offices, the mart and the downtown hotels, all linked above the street.',l:88,lm:80,ph:1,nx:0.625,ny:0.38,layer:'towers'},
+  {k:'hilton',t:'Hilton Atlanta',s:'Hilton Atlanta',h:'384 ft',y:'1976',c:'1,249 rooms and a skybridge to the Marriott Marquis. Dragon Con\'s downtown home base.',l:100,lm:92,ph:1,nx:0.705,ny:0.30,layer:'towers'},
+  {k:'boa',t:'Bank of America Plaza',s:'BofA Plaza',h:'1,023 ft',y:'1992',c:'Tallest in the Southeast. Locals call it the pencil building, after the 23-karat gold-leaf spire.',l:108,lm:96,ph:1,nx:0.822,ny:0.22,layer:'towers'},
+  {k:'connector',t:'Downtown Connector',s:'I-75 / I-85',h:'I-75 / I-85',y:'',c:'The two interstates run together through downtown — the light trails in every Jackson Street photo.',l:64,lm:56,ph:1,nx:0.64,ny:0.76,layer:'fore'}
 ];
 const HUDS={far:$('.hud-far'),towers:$('.hud-towers')||$('.hud'),fore:$('.hud-fore')};
 const tagOverlay=$('.hud-overlay');
 const tagLayer={far:$('.ly-far'),towers:$('.ly-towers'),fore:$('.ly-fore')};
 TAGS.forEach(t=>{
-  const el=D.createElement('div');el.className='tag';el.dataset.k=t.k;el.innerHTML='<s></s><i></i><span></span>';
-  (tagOverlay||HUDS[t.layer]||HUDS.towers).appendChild(el);t.el=el;t.sp=el.querySelector('span');
+  const el=D.createElement('div');el.className='tag';el.dataset.k=t.k;el.innerHTML='<s></s><i></i><b class="tag-lab"></b><span></span>';
+  (tagOverlay||HUDS[t.layer]||HUDS.towers).appendChild(el);t.el=el;t.sp=el.querySelector('span');t.lab=el.querySelector('.tag-lab');
   const layer=tagLayer[t.layer];
   if(layer){const p=D.createElement('b');p.className='tag-probe';p.setAttribute('aria-hidden','true');p.style.cssText='position:absolute;left:'+(t.nx*100).toFixed(3)+'%;top:'+(t.ny*100).toFixed(3)+'%;width:0;height:0;pointer-events:none';layer.appendChild(p);t.probe=p;}
 });
 let hotTag=null;
-const labelTags=()=>{const slim=vw<=1024,phone=MOB();TAGS.forEach(t=>{t.sp.innerHTML=(slim?t.s:t.t)+((slim&&hotTag!==t.k)?'':'<em>'+t.c+'</em>');t.el.style.setProperty('--lift',(phone?(t.lm||t.l):t.l)+'px')})};
+const labelTags=()=>{const phone=MOB();TAGS.forEach(t=>{const meta=t.y?t.h+' · '+t.y:t.h;t.sp.innerHTML='<strong>'+t.t+'</strong><small>'+meta+'</small><em>'+t.c+'</em>';if(t.lab)t.lab.textContent=t.s;t.el.style.setProperty('--lift',(phone?(t.lm||t.l):t.l)+'px')})};
 let hoverLock=false;window.__hoverTag=k=>{hotTag=k||null;hoverLock=!!k;labelTags();TAGS.forEach(t=>t.el.classList.toggle('on',hotTag===t.k))};
 const tagStage=$('.stage');if(tagStage){tagStage.addEventListener('pointerdown',e=>{
   if(FINE&&!MOB())return;
@@ -834,13 +848,17 @@ function placeTags(k,overHero){
   const want=k*fade>0.02&&(overHero||!!hotTag||hoverLock||MOB());
   if(FINE&&!MOB()&&want&&!hoverLock){let best=null,bd=150;TAGS.forEach(t=>{const r=t.el.getBoundingClientRect();const d=Math.hypot(mx-(r.left),my-(r.top));if(d<bd){bd=d;best=t.k}});if(best!==hotTag){hotTag=best;labelTags()}}
   const st=stage?stage.getBoundingClientRect():null;
-  TAGS.forEach(t=>{const on=hotTag===t.k;const o=want?(on?1:0.9):0;let vx=t.nx,px=0,py=0;if(t.probe&&st){const r=t.probe.getBoundingClientRect();px=r.left-st.left;py=r.top-st.top;vx=st.width?px/st.width:t.nx;t.el.style.left=px.toFixed(1)+'px';t.el.style.top=py.toFixed(1)+'px'}else{t.el.style.left=(t.nx*100).toFixed(3)+'%';t.el.style.top=(t.ny*100).toFixed(3)+'%'}t.el.style.opacity=o;t.el.style.visibility=o>0.02?'':'hidden';t.el.classList.toggle('l',vx>0.62);t.el.classList.toggle('on',on);t.el.classList.remove('dn','shy');t.el.style.setProperty('--lift',(MOB()?(t.lm||t.l):t.l)+'px')});
+  const navEl=document.querySelector('nav');const navBot=navEl?navEl.getBoundingClientRect().bottom:64;
+  TAGS.forEach(t=>{const on=hotTag===t.k;const o=want?(on?1:0.9):0;let vx=t.nx,px=0,py=0;if(t.probe&&st){const r=t.probe.getBoundingClientRect();px=r.left-st.left;py=r.top-st.top;vx=st.width?px/st.width:t.nx;t.el.style.left=px.toFixed(1)+'px';t.el.style.top=py.toFixed(1)+'px'}else{t.el.style.left=(t.nx*100).toFixed(3)+'%';t.el.style.top=(t.ny*100).toFixed(3)+'%'}t.el.style.opacity=o;t.el.style.visibility=o>0.02?'':'hidden';t.el.classList.toggle('l',vx>0.58);t.el.classList.toggle('on',on);t.el.classList.remove('dn','shy');t.el.style.setProperty('--lift',(MOB()?(t.lm||t.l):t.l)+'px')});
   TAGS.forEach(t=>{if(+t.el.style.opacity<=0.02)return;const r=t.el.getBoundingClientRect();if(r.left<-20||r.left>innerWidth+20||r.top>innerHeight+20||r.top<-40){t.el.style.opacity=0;t.el.style.visibility='hidden'}});
   if(vw<=1023)TAGS.forEach(t=>{if(+t.el.style.opacity<=0.02)return;const r=t.el.getBoundingClientRect();const dot={left:r.left-10,right:r.left+10,top:r.top-10,bottom:r.top+10};if(typ.some(b=>hit(dot,b,8))){t.el.style.opacity=0;t.el.style.visibility='hidden'}});
-  TAGS.forEach(t=>{if(+t.el.style.opacity<=0.02)return;const r=t.el.getBoundingClientRect(),sp=t.sp.getBoundingClientRect();if(sp.top<72||r.top<240||t.ny>0.5)t.el.classList.add('dn')});
+  TAGS.forEach(t=>{if(+t.el.style.opacity<=0.02)return;const r=t.el.getBoundingClientRect();if(t.ny>0.5||r.top<navBot+36)t.el.classList.add('dn')});
+  const placeCard=t=>{if(+t.el.style.opacity<=0.02)return;const pad=12;let c=t.sp.getBoundingClientRect();if(c.right>innerWidth-pad)t.el.classList.add('l');c=t.sp.getBoundingClientRect();if(c.left<pad)t.el.classList.remove('l');c=t.sp.getBoundingClientRect();if(c.top<navBot+8)t.el.classList.add('dn');c=t.sp.getBoundingClientRect();if(c.bottom>innerHeight-pad&&t.el.classList.contains('dn')&&c.top>navBot+8)t.el.classList.remove('dn');c=t.sp.getBoundingClientRect();if(c.top<navBot+8||c.bottom>innerHeight-pad||c.left<pad||c.right>innerWidth-pad){const cur=parseFloat(t.el.style.getPropertyValue('--lift'))||72;const over=Math.max(0,navBot+8-c.top,c.bottom-(innerHeight-pad));if(over>0)t.el.style.setProperty('--lift',Math.max(36,cur-over)+'px')}};
+  TAGS.forEach(placeCard);
   const vis=()=>TAGS.filter(t=>+t.el.style.opacity>0.08);
 
   for(let n=0;n<8;n++){let moved=false;const vs=vis().filter(t=>t.el.classList.contains('on')&&!t.el.classList.contains('shy'));for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++){const a=vs[i].sp.getBoundingClientRect(),b=vs[j].sp.getBoundingClientRect();if(!hit(a,b,10))continue;const raise=a.top<=b.top?vs[i]:vs[j];const cur=parseFloat(raise.el.style.getPropertyValue('--lift'))||40;const ov=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);raise.el.style.setProperty('--lift',Math.min(210,cur+Math.max(ov,14)+12)+'px');moved=true}if(!moved)break}
+  vis().forEach(placeCard);
 }
 
 let heroS=0,lastY=scrollY,vel=0,grainK=-1;
