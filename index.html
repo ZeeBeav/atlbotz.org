@@ -63,10 +63,14 @@ button{font:inherit}
 .h-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#f4efe8;margin-bottom:clamp(8px,1.4vh,16px);font-size:clamp(12px,3.1vw,14px);font-weight:700;letter-spacing:.12em;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 16px rgba(6,6,9,.85),0 0 2px #000}
 .atoz{position:absolute;left:var(--pad);right:calc(var(--pad) + 48px);top:clamp(86px,12vh,132px);z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,1.1vw,16px) clamp(12px,1.6vw,22px);pointer-events:none;opacity:0;will-change:opacity,transform}
 .atoz-txt{font:600 clamp(14px,1.35vw,22px)/1.2 var(--f-b);color:var(--ink);letter-spacing:.01em}
-.atoz-az{display:inline-flex;align-items:center;gap:clamp(8px,1.1vw,16px);flex:0 0 auto}
-.atoz .az{font:800 clamp(52px,7.2vw,128px)/.78 var(--f-d);letter-spacing:-.07em}
-.atoz .az.a{color:var(--peach);text-shadow:0 0 50px rgba(255,138,91,.45)}
-.atoz .az.z{color:var(--teal);text-shadow:0 0 50px rgba(42,240,207,.5)}
+.atoz-az{display:inline-flex;align-items:center;gap:clamp(8px,1.1vw,16px);flex:0 0 auto;position:relative}
+.atoz-cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+.atoz .az{font:800 clamp(52px,7.2vw,128px)/.78 var(--f-d);letter-spacing:-.07em;position:relative;z-index:1}
+.atoz .az.a{color:var(--peach)}
+.atoz .az.z{color:var(--teal)}
+.js .atoz .az,.js .atoz-txt,.js .atoz-to{opacity:0}
+.atoz .az.lit{opacity:1;text-shadow:0 0 16px currentColor}
+.atoz .az.lock{opacity:1;text-shadow:none}
 .atoz-to{font:600 clamp(14px,1.35vw,22px)/1 var(--f-b);color:var(--ink);letter-spacing:.02em;transform:translateY(.08em)}
 .live{display:inline-flex;align-items:center;gap:9px}
 .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
@@ -163,6 +167,7 @@ button{font:inherit}
 .vibe{margin:clamp(40px,5vw,72px) 0 0;font:700 clamp(26px,3.6vw,52px)/1.15 var(--f-d);letter-spacing:-.04em;max-width:18em}
 .show-cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;margin-top:28px}
 #show .note{margin:18px 0 0;max-width:46ch}
+#show .note-sub{margin:8px 0 0;max-width:46ch;color:rgba(244,239,232,.72)}
 #show .h2{font-size:clamp(42px,7.6vw,128px)}
 #show .h2 .ln:last-child>span{white-space:nowrap}
 .vibe em{font-style:normal;color:var(--peach)}
@@ -295,6 +300,8 @@ button{font:inherit}
  .js .hsweep,.js .hglow{opacity:0!important;transform:none!important}
  .js .hwat{transform:none!important}
  .manifest .w,.word-rev .w{opacity:1!important}
+ .js .atoz .az,.js .atoz-txt,.js .atoz-to{opacity:1!important;text-shadow:none!important}
+ .atoz-cv{display:none!important}
  .js .kick{--kw:1}
  .js .kick .kch{opacity:1!important}
  .js .who span{opacity:1!important;--sc:1;transform:none!important;filter:none!important}
@@ -324,7 +331,7 @@ button{font:inherit}
     <div class="fallback" aria-hidden="true"></div>
     <div class="shade"></div>
     <div class="hud" aria-hidden="true"></div>
-    <p class="atoz"><span class="atoz-txt">Covering the AI/SI space from</span><span class="atoz-az"><span class="az a">A</span><span class="atoz-to">to</span><span class="az z">Z</span></span></p>
+    <p class="atoz"><span class="atoz-txt">Covering the AI/SI space from</span><span class="atoz-az"><canvas class="atoz-cv" aria-hidden="true"></canvas><span class="az a">A</span><span class="atoz-to">to</span><span class="az z">Z</span></span></p>
     <div class="h-b" aria-hidden="true">
       <p class="mono">(00) — Where we're at</p>
       <p class="sb"><span>Online.</span></p>
@@ -398,6 +405,7 @@ button{font:inherit}
   <p class="kick mono"><b>(02)</b> The first gathering</p>
   <h2 class="h2" data-r="ln"><span class="ln"><span>The Discord</span></span><span class="ln"><span>Show &amp; Tell</span></span></h2>
   <p class="note mono" data-r>Every other week. Mon, Dec 21 · 5:30–6:30 PM ET · Online on Discord.</p>
+  <p class="note-sub mono" data-r data-d=".06">Alpharetta to East Atlanta, no traffic required.</p>
   <div class="expect neon grainy" data-r>
     <h3>What to expect</h3>
     <p class="word-rev">Drop in on Discord. Camera on or off — doesn't matter. Show what you're building, or just lurk. Short demos, questions, laughs. Staying safe behind our keyboards, like we obviously love to be. We'll holler when the first one is on the books.</p>
@@ -508,6 +516,16 @@ cards.forEach(c=>{c.len=Math.ceil(c.hot.getTotalLength())+2;c.el.style.setProper
 const neons=$$('.form.neon,.tbox.neon').map((el,i)=>({el,i}));
 const mags=$$('.mag').map(el=>({el,x:0,y:0,inner:el.querySelector('.bl')}));
 const sbs=$$('.sb span'),hbK=$('.h-b .mono'),ha=$('.h-a'),atoz=$('.atoz'),progB=$('.prog .track b'),progV=$('.prog .pv'),nav=$('.nav'),hero=$('.hero'),ring=$('.ring');
+let azFit=()=>{},azTick=()=>{};
+{const cv=atoz&&$('.atoz-cv',atoz),elA=atoz&&$('.az.a',atoz),elZ=atoz&&$('.az.z',atoz),elTxt=atoz&&$('.atoz-txt',atoz),elTo=atoz&&$('.atoz-to',atoz);
+ let pts=[],t0=null,done=false,ctx=null,dpr=1,cw=0,ch=0;
+ const sample=(ch,fs)=>{const c=D.createElement('canvas'),w=Math.ceil(fs*.9)+16,h=Math.ceil(fs*1.15)+16;c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.font='800 '+fs+'px Syne,system-ui,sans-serif';x.textBaseline='middle';x.textAlign='center';x.fillStyle='#fff';x.fillText(ch,w/2,h/2);const im=x.getImageData(0,0,w,h).data,hits=[];for(let y=0;y<h;y+=2)for(let i=0;i<w;i+=2)if(im[(y*w+i)*4+3]>90)hits.push([i-w/2,y-h/2]);const n=MOB()?120:160,out=[];if(!hits.length)return out;const step=hits.length/n;for(let i=0;i<n;i++)out.push(hits[Math.min(hits.length-1,Math.floor(i*step))]);return out};
+ const relayout=()=>{if(!cv||!elA||RM)return;const wrap=elA.parentElement.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);const pad=Math.round(Math.max(72,wrap.height*.9));cw=Math.ceil(wrap.width+pad*2);ch=Math.ceil(wrap.height+pad*2);cv.style.width=cw+'px';cv.style.height=ch+'px';cv.width=Math.ceil(cw*dpr);cv.height=Math.ceil(ch*dpr);ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);const fs=parseFloat(getComputedStyle(elA).fontSize)||56;const rA=elA.getBoundingClientRect(),rZ=elZ.getBoundingClientRect(),ox=wrap.left-pad,oy=wrap.top-pad,cA={x:rA.left+rA.width/2-ox,y:rA.top+rA.height/2-oy},cZ={x:rZ.left+rZ.width/2-ox,y:rZ.top+rZ.height/2-oy},mid={x:(cA.x+cZ.x)/2,y:(cA.y+cZ.y)/2};pts=[];const mk=(hits,c,col)=>{hits.forEach(h=>{const a=rnd()*Math.PI*2,rad=36+rnd()*120,from=rnd()<.38,sx=from?mid.x:c.x,sy=from?mid.y:c.y;pts.push({x0:sx+Math.cos(a)*rad,y0:sy+Math.sin(a)*rad*.72,tx:c.x+h[0],ty:c.y+h[1],col,del:rnd()*.2})})};mk(sample('A',fs),cA,[255,138,91]);mk(sample('Z',fs),cZ,[42,240,207]);if(done){elA.className='az a lock';elZ.className='az z lock';elA.style.opacity=1;elZ.style.opacity=1;if(elTxt)elTxt.style.opacity=1;if(elTo)elTo.style.opacity=1;cv.style.opacity=0}};
+ azFit=()=>{if(!done)t0=null;relayout()};
+ azTick=()=>{if(!cv||RM||STILL)return;const r=atoz.getBoundingClientRect();if(r.bottom<0||r.top>vh||atoz.style.visibility==='hidden')return;if(done)return;if(!introDone)return;if(!pts.length||!ctx)relayout();if(t0===null)t0=clock;const T=clock-t0;const ft=clamp(T/.26);if(elTxt)elTxt.style.opacity=ft;if(elTo)elTo.style.opacity=ft;ctx.clearRect(0,0,cw,ch);let ok=0;for(const p of pts){const u=clamp((T-p.del)/.68),e=1-Math.pow(1-u,3),x=p.x0+(p.tx-p.x0)*e,y=p.y0+(p.ty-p.y0)*e,rad=2.25-1.2*e;ctx.fillStyle=`rgba(${p.col[0]},${p.col[1]},${p.col[2]},${(.92-.12*e).toFixed(3)})`;ctx.fillRect(x-rad,y-rad,rad*2,rad*2);if(u>=1)ok++}const lk=clamp((T-.42)/.2);elA.style.opacity=lk;elZ.style.opacity=lk;if(lk>0){elA.classList.add('lit');elZ.classList.add('lit')}if(lk>=1&&ok>=pts.length){ctx.clearRect(0,0,cw,ch);cv.style.opacity=0;elA.classList.remove('lit');elZ.classList.remove('lit');elA.classList.add('lock');elZ.classList.add('lock');done=true}};
+ if(CAP)window.__atoz=()=>({done,t:t0==null?0:clock-t0,n:pts.length});
+ if(RM||STILL){if(elTxt)elTxt.style.opacity=1;if(elTo)elTo.style.opacity=1;if(elA){elA.style.opacity=1;elA.classList.add('lock')}if(elZ){elZ.style.opacity=1;elZ.classList.add('lock')}if(cv)cv.style.opacity=0;done=true}}
+
 const curDot=$('.c-dot'),curRing=$('.c-ring'),curGlow=$('.c-glow'),grain=$('.grain');
 const cur={x:vw/2,y:vh/2,rx:vw/2,ry:vh/2,gx:vw/2,gy:vh/2,s:1};
 let mx=vw/2,my=vh/2,pin=false,hovEl=null;
@@ -543,7 +561,7 @@ async function boot(){
   if(RM){if(atoz){atoz.style.opacity=1;atoz.style.transform='none';atoz.style.visibility='visible'}if(world){world.render(2,0,0,{x:0,y:0});placeTags(0)}}
 }
 
-function layout(){vw=innerWidth;vh=innerHeight;fitMark();fitFoot();measureMq();labelTags();if(world)world.resize();if(RM&&world){world.render(2,0,0,{x:0,y:0})}}
+function layout(){vw=innerWidth;vh=innerHeight;fitMark();fitFoot();measureMq();labelTags();if(world)world.resize();if(RM&&world){world.render(2,0,0,{x:0,y:0})}azFit()}
 addEventListener('resize',()=>{layout()});
 D.fonts.ready.then(layout);D.fonts.addEventListener&&D.fonts.addEventListener('loadingdone',()=>layout());
 {const t0=performance.now();const want=['Syne','Space Grotesk','JetBrains Mono'];
@@ -569,7 +587,7 @@ function tick(dt){
   const heroVis=hr.bottom>0;
   if(heroVis&&!RM){
     const out=ss(.12,.44,heroS);ha.style.opacity=1-out;ha.style.transform=`translate3d(0,${-out*110}px,0)`;ha.style.visibility=out>.995?'hidden':'visible';
-    if(atoz){const inn=RM||STILL?1:ss(2.6,4.2,clock);atoz.style.opacity=((inn*(1-out))).toFixed(3);atoz.style.transform=`translate3d(0,${((1-inn)*16+out*40).toFixed(1)}px,0)`;atoz.style.visibility=out>.995?'hidden':'visible'}
+    if(atoz){const inn=RM||STILL?1:ss(2.6,4.2,clock);atoz.style.opacity=((inn*(1-out))).toFixed(3);atoz.style.transform=`translate3d(0,${((1-inn)*16+out*40).toFixed(1)}px,0)`;atoz.style.visibility=out>.995?'hidden':'visible'}azTick()
     sbs.forEach((el,i)=>{const a=ss(.32+i*.11,.52+i*.11,heroS),b=ss(.88,.97,heroS);el.style.transform=`translate3d(0,${((1-a)-b)*110}%,0)`});
     hbK.style.opacity=ss(.28,.40,heroS)*(1-ss(.88,.96,heroS));
     progB.style.transform=`scaleY(${heroS})`;progV.textContent=String(Math.round(heroS*100)).padStart(3,'0');
