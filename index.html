@@ -98,7 +98,9 @@ button{font:inherit}
 .mark .br{display:none;flex-basis:100%;height:0}
 .mark.two{flex-wrap:wrap}.mark.two .br{display:block}
 .h-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;margin-top:clamp(16px,2.6vh,30px);padding-top:clamp(14px,2.2vh,24px);border-top:1px solid var(--line)}
-.lede{margin:0;max-width:36ch;font:500 clamp(17px,1.45vw,22px)/1.32 var(--f-b);text-shadow:0 1px 2px #000,0 2px 12px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.55)}
+.lede{margin:0;max-width:min(62ch,100%);font:500 clamp(16px,1.35vw,21px)/1.35 var(--f-b);text-shadow:0 1px 2px #000,0 2px 12px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.55)}
+.lede p{margin:0}
+.lede p+p{margin-top:.7em}
 .lede em{font-style:normal;color:var(--peach-hi)}
 .h-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
 .cue{display:flex;align-items:center;gap:12px;color:var(--dim)}
@@ -332,6 +334,7 @@ button{font:inherit}
  .atoz-txt{font-size:14px;line-height:1.25;padding:4px 9px}
  .atoz-to{width:44px}
  .h-row{grid-template-columns:1fr}.hide-s{display:none!important}.cue,.prog{display:none}
+ .lede{font-size:15px;line-height:1.34;max-width:none}
  .h-meta{font-size:clamp(12px,3.3vw,15px);font-weight:700;letter-spacing:.04em;gap:6px;white-space:normal;padding:6px 8px}
  .h-cta,.h-cta .btn{width:100%}
  .pillars{grid-template-columns:1fr}.note{text-align:left}
@@ -455,7 +458,7 @@ button{font:inherit}
       <div class="h-meta mono"><span class="live">Atlanta's AI &amp; bot crew</span><span class="hide-s">N°001 — Est. 2026</span><span>Area code 404</span></div>
       <h1 class="mark-h"><span class="sr">AtlBotZ</span><span class="mark" aria-hidden="true">AtlBotZ</span></h1>
       <div class="h-row">
-        <p class="lede">We're Atlanta's one-stop shop for <em>all things AI bots &amp; agents</em>. Come for the fellowship, tips &amp; tricks… errr, stay for the hacks.</p>
+        <div class="lede"><p>Whether you're a newbie or a pro, AI is moving faster than ever. AtlBotZ.org is Atlanta's crew for people who <em>build their own AI bots and agents</em>: personal assistants that actually do stuff, like answer your email, run your calendar, watch your servers or edit your videos.</p><p>Every other week we hop online for a show-and-tell to stay in tune with what's new, shaping and moving in the industry. No lectures, no sales pitches, and no coding required. Come for the tips and tricks, err… hacks, but stay for the fellowship.</p></div>
         <div class="h-cta">
           <!-- <a class="btn" href="https://discord.gg/4Ef4UJurQ" target="_blank" rel="noopener"><span class="bl"><span>Join the Discord</span><span>Join the Discord</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a> -->
           <!-- <a class="btn alt" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener"><span class="bl"><span>RSVP on Luma</span><span>RSVP on Luma</span></span><span class="ar"><svg><use href="#arr"/></svg></span></a> -->
