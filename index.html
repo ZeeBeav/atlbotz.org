@@ -131,7 +131,7 @@ button{font:inherit}
 .h-b .hwat{position:absolute;left:-.04em;top:1.15em;z-index:0;font-size:clamp(120px,28vw,280px);line-height:.7}
 .h-b .sb{position:relative;z-index:2}
 .h-b p.kick.mono{display:inline-flex;width:fit-content;margin:0 0 18px;opacity:0;white-space:nowrap;max-width:100%;font:600 clamp(15px,1.55vw,20px)/1.15 var(--f-m);letter-spacing:.12em;color:#fff8ef;text-shadow:0 1px 2px #000,0 0 14px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.7);padding:6px 10px;background:rgba(6,6,9,.5);border-radius:6px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.sb{margin:0;font:700 clamp(38px,6.4vw,108px)/.98 var(--f-d);letter-spacing:-.045em;overflow:hidden;padding-bottom:.05em;color:#fff8ef;text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.5)}
+.sb{margin:0;font:700 clamp(38px,6.4vw,108px)/1.08 var(--f-d);letter-spacing:-.045em;overflow:hidden;padding:.08em 0 .14em;color:#fff8ef;text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.5)}
 .sb span{display:block;transform:translateY(110%)}
 .sb em{font-style:normal;color:var(--peach);text-shadow:0 0 50px rgba(255,138,91,.45)}
 .prog{position:absolute;right:var(--pad);top:50%;z-index:6;display:flex;flex-direction:column;align-items:center;gap:14px;color:rgba(244,239,232,.6);transform:translateY(-50%)}
@@ -954,7 +954,7 @@ function tick(dt){
   if(!RM){
     const out=ss(.12,.44,heroS);ha.style.opacity=1-out;ha.style.transform=`translate3d(0,${-out*110}px,0)`;ha.style.visibility=out>.995?'hidden':'visible';
     if(atoz){const inn=STILL?1:ss(2.6,4.2,clock);atoz.style.opacity=((inn*(1-out))).toFixed(3);atoz.style.transform=`translate3d(0,${((1-inn)*16+out*40).toFixed(1)}px,0)`;atoz.style.visibility=out>.995?'hidden':'visible'}azTick()
-    sbs.forEach((el,i)=>{const a=ss(.32+i*.11,.52+i*.11,heroS),b=ss(.88,.97,heroS);el.style.transform=`translate3d(0,${((1-a)-b)*110}%,0)`});
+    sbs.forEach((el,i)=>{const a=ss(.32+i*.11,.52+i*.11,heroS),b=ss(.88,.97,heroS),k=(1-a)-b;el.style.transform=Math.abs(k)<.02?'none':`translate3d(0,${(k*110).toFixed(2)}%,0)`;el.parentElement.style.overflow=Math.abs(k)<.02?'visible':'hidden'});
     const hb=ss(.28,.40,heroS)*(1-ss(.88,.96,heroS));
     hbK.style.opacity=hb;hbK.style.transform=`translate3d(0,${((1-hb)*-18).toFixed(1)}px,0)`;hbK.style.visibility=hb<.02?'hidden':'visible';
     progB.style.transform=`scaleY(${heroS})`;progV.textContent=String(Math.round(heroS*100)).padStart(3,'0');
