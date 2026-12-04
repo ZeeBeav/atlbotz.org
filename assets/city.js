@@ -58,7 +58,7 @@ function strut(a,b,r,mat,grp){const d=new THREE.Vector3().subVectors(b,a),L=d.le
 export async function buildWorld(canvas,opt){
   const mobile=()=>innerWidth<760;
   const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:!!opt.CAP});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile()?1.5:1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile()?1.25:1.75));
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   const gl=renderer.getContext();const dbg=gl.getExtension('WEBGL_debug_renderer_info');
   const info=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
@@ -82,18 +82,22 @@ c+=vec3(.9,.9,1.)*star*.9;gl_FragColor=vec4(c,1.);}`}));
 
   /* live Atlanta skyline footage (graded loop). Source/license: comment in index.html */
   const skyMat=new THREE.ShaderMaterial({
+    side:THREE.BackSide,depthWrite:true,
     uniforms:{uMap:{value:null},uOn:{value:0}},
     vertexShader:`varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-    fragmentShader:`uniform sampler2D uMap;uniform float uOn;varying vec2 vU;varying vec3 vW;${FOGF}
+    fragmentShader:`uniform sampler2D uMap;uniform float uOn;varying vec2 vU;varying vec3 vW;
 void main(){if(uOn<.5){gl_FragColor=vec4(${FOGC},1.);return;}
 vec3 c=texture2D(uMap,vU).rgb;
 c*=vec3(1.06,.97,1.05);
 c=mix(c,vec3(.32,.12,.08),.08);
-float edge=smoothstep(0.,.05,vU.x)*smoothstep(1.,.95,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.88,vU.y);
-c*=.58+.42*edge;
-gl_FragColor=vec4(fogit(c,vW),1.);}`});
-  const skyBack=new THREE.Mesh(new THREE.PlaneGeometry(720,405),skyMat);
-  skyBack.position.set(0,20,-120);scene.add(skyBack);
+float edge=smoothstep(0.,.06,vU.x)*smoothstep(1.,.94,vU.x)*smoothstep(0.,.05,vU.y)*smoothstep(1.,.86,vU.y);
+c*=.62+.38*edge;
+float d=length(vW-cameraPosition);float f=1.-exp(-pow(d*.0024,2.));
+gl_FragColor=vec4(mix(c,${FOGC},clamp(f*.7,0.,.72)),1.);}`});
+  const ORB={x:4,z:-28},ARC=200*Math.PI/180;
+  const skyRig=new THREE.Group();skyRig.position.set(ORB.x,0,ORB.z);scene.add(skyRig);
+  const skyBack=new THREE.Mesh(new THREE.CylinderGeometry(156,156,310,32,1,true,Math.PI-ARC/2,ARC),skyMat);
+  skyBack.position.y=78;skyRig.add(skyBack);
   const setSkyMap=tex=>{if(!tex)return;tex.colorSpace=THREE.SRGBColorSpace;tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=false;skyMat.uniforms.uMap.value=tex;skyMat.uniforms.uOn.value=1};
   try{setSkyMap(await new THREE.TextureLoader().loadAsync('assets/skyline-poster.jpg'))}catch(e){}
   if(opt.video){const bind=()=>{const vt=new THREE.VideoTexture(opt.video);vt.colorSpace=THREE.SRGBColorSpace;vt.minFilter=THREE.LinearFilter;vt.magFilter=THREE.LinearFilter;vt.generateMipmaps=false;setSkyMap(vt)};if(opt.video.readyState>=2)bind();else opt.video.addEventListener('loadeddata',bind,{once:true})}
@@ -256,21 +260,20 @@ vec3 c=vec3(texture2D(tDiffuse,vU+o).r,texture2D(tDiffuse,vU).g,texture2D(tDiffu
 c*=1.-smoothstep(.12,.75,r*1.3)*.55;c+=(h(vU*uR+fract(uT*7.))-.5)*.045;gl_FragColor=vec4(c,1.);}`});
   composer.addPass(fin);
 
-  /* camera path */
-  const P={d:{pos:[V(6,15,172),V(-48,30,96),V(96,40,112)],look:[V(6,46,-22),V(0,54,-42),V(-2,30,-48)]},
-           m:{pos:[V(0,20,200),V(-34,34,138),V(58,36,150)],look:[V(0,31,-25),V(0,56,-42),V(0,44,-52)]}};
-  const curves={};for(const k in P)curves[k]={pos:new THREE.CatmullRomCurve3(P[k].pos,false,'centripetal'),look:new THREE.CatmullRomCurve3(P[k].look,false,'centripetal')};
+  /* scroll-scrubbed 180° drone orbit; footage cylinder stays behind the towers */
   const sm={x:0,y:0},tmp=V(0,0,0),lk=V(0,0,0);
-  function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,mobile()?1.5:1.75));renderer.setSize(w,h,false);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(w,h);
+  function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,mobile()?1.25:1.75));renderer.setSize(w,h,false);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(w,h);
     camera.aspect=w/h;camera.fov=camera.aspect<.8?52:camera.aspect<1.2?42:32;camera.updateProjectionMatrix();fin.uniforms.uR.value.set(w,h)}
   resize();
   let last=0;
-  function render(t,dt,p,ms){const k=mobile()?'m':'d';const e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;const pe=lerp(p,e,.6);
+  function render(t,dt,p,ms){const k=mobile()?'m':'d';const e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;const pe=lerp(p,e,.65);
     sm.x+=(ms.x-sm.x)*(1-Math.exp(-1.15*dt));sm.y+=(ms.y-sm.y)*(1-Math.exp(-1.15*dt));
-    curves[k].pos.getPoint(pe,tmp);curves[k].look.getPoint(pe,lk);
-    const amp=k==='m'?2:4.5;tmp.x+=sm.x*amp+Math.sin(t*.09)*.7;tmp.y+=-sm.y*amp*.4+Math.sin(t*.07)*.35;tmp.z+=Math.cos(t*.06)*.5;
-    lk.x+=sm.x*amp*.35;lk.y+=-sm.y*amp*.2;
-    camera.position.copy(tmp);camera.lookAt(lk);
+    const ang=pe*Math.PI,rad=k==='m'?214:188,amp=k==='m'?2:4.5;
+    const alt=(k==='m'?22:16)+pe*(k==='m'?20:28)+Math.sin(pe*Math.PI)*(k==='m'?8:12);
+    tmp.set(ORB.x+Math.sin(ang)*rad+sm.x*amp+Math.sin(t*.09)*.7,alt-sm.y*amp*.4+Math.sin(t*.07)*.35,ORB.z+Math.cos(ang)*rad+Math.cos(t*.06)*.5);
+    lk.set(ORB.x+Math.sin(ang)*16+sm.x*amp*.35,lerp(k==='m'?32:40,52,Math.sin(pe*Math.PI))-sm.y*amp*.2,ORB.z+Math.cos(ang)*14);
+    camera.position.copy(tmp);camera.lookAt(lk);camera.rotateZ(Math.sin(ang)*.045);
+    skyRig.rotation.y=ang;
     const d=Math.max(0,t-last);last=t;stepTraffic(Math.min(dt||d,.1));
     train.position.x=((t*38)%420)-210;
     lights.forEach(l=>{l.m.rotation.z=Math.sin(t*.23+l.ph)*.38;l.m.rotation.x=Math.cos(t*.19+l.ph*1.3)*.22});

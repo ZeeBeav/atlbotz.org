@@ -664,10 +664,13 @@ layout();
 
 function placeTags(k){
   if(!world)return;
-  const phone=MOB();
-  TAGS.forEach(t=>{const p=world.project(t.k);const allow=!phone||t.ph;const o=k*(p.vis&&allow?1:0);t.el.style.opacity=o;t.el.style.visibility=allow?'':'hidden';t.el.style.transform=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`;t.el.classList.toggle('l',p.x>vw*.62)});
-  const vis=TAGS.filter(t=>+t.el.style.opacity>0.08);
-  for(let n=0;n<8;n++){let moved=false;for(let i=0;i<vis.length;i++)for(let j=i+1;j<vis.length;j++){const a=vis[i].sp.getBoundingClientRect(),b=vis[j].sp.getBoundingClientRect();if(a.right<b.left+4||b.right<a.left+4||a.bottom<b.top+4||b.bottom<a.top+4)continue;const raise=a.top<=b.top?vis[i]:vis[j];const cur=parseFloat(raise.el.style.getPropertyValue('--lift'))||40;const ov=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);raise.el.style.setProperty('--lift',Math.min(168,cur+ov+10)+'px');moved=true}if(!moved)break}
+  const phone=MOB(),fade=1-ss(1100,2200,Math.abs(vel));
+  TAGS.forEach(t=>{const p=world.project(t.k);const allow=!phone||t.ph;const o=k*fade*(p.vis&&allow?1:0);t.el.style.opacity=o;t.el.style.visibility=allow?'':'hidden';t.el.style.transform=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`;t.el.classList.toggle('l',p.x>vw*.62);t.el.style.setProperty('--lift',(phone?(t.lm||t.l):t.l)+'px')});
+  const hit=(a,b,p)=>!(a.right+p<b.left||b.right+p<a.left||a.bottom+p<b.top||b.bottom+p<a.top);
+  const vis=()=>TAGS.filter(t=>+t.el.style.opacity>0.08);
+  for(let n=0;n<12;n++){let moved=false;const vs=vis();for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++){const a=vs[i].sp.getBoundingClientRect(),b=vs[j].sp.getBoundingClientRect();if(!hit(a,b,10))continue;const raise=a.top<=b.top?vs[i]:vs[j];const cur=parseFloat(raise.el.style.getPropertyValue('--lift'))||40;const ov=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);raise.el.style.setProperty('--lift',Math.min(210,cur+Math.max(ov,14)+12)+'px');moved=true}if(!moved)break}
+  const rk={boa:0,westin:1,p191:2,oac:3,wheel:4,mbs:5};
+  for(let n=0;n<8;n++){const vs=vis();let drop=false;for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++){const a=vs[i].sp.getBoundingClientRect(),b=vs[j].sp.getBoundingClientRect();if(!hit(a,b,14))continue;const lo=(rk[vs[i].k]??9)>=(rk[vs[j].k]??9)?vs[i]:vs[j];lo.el.style.opacity=0;lo.el.style.visibility='hidden';drop=true}if(!drop)break}
 }
 
 let heroS=0,lastY=scrollY,vel=0,grainK=-1;
