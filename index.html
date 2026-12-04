@@ -98,7 +98,7 @@ button{font:inherit}
 .mark .br{display:none;flex-basis:100%;height:0}
 .mark.two{flex-wrap:wrap}.mark.two .br{display:block}
 .h-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;margin-top:clamp(16px,2.6vh,30px);padding-top:clamp(14px,2.2vh,24px);border-top:1px solid var(--line)}
-.lede{margin:0;max-width:min(62ch,100%);font:500 clamp(16px,1.35vw,21px)/1.35 var(--f-b);text-shadow:0 1px 2px #000,0 2px 12px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.55)}
+.lede{margin:0;max-width:min(62ch,100%);font:500 clamp(16px,1.35vw,21px)/1.35 var(--f-b);color:#fff8ef;padding:12px 16px 14px;background:rgba(10,12,18,.6);border-radius:12px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:0 1px 2px #000,0 2px 12px rgba(0,0,0,.85),0 0 16px rgba(0,0,0,.65)}
 .lede p{margin:0}
 .lede p+p{margin-top:.7em}
 .lede em{font-style:normal;color:var(--peach-hi)}
@@ -290,8 +290,8 @@ button{font:inherit}
 .caret.free{width:auto;height:auto;background:none;color:var(--peach);margin-left:0;vertical-align:baseline}
 @keyframes blink{50%{opacity:0}}
 .foot{position:relative;z-index:4;background:transparent;padding:0 var(--pad) 18px;border:0;margin-top:calc(-1 * clamp(96px,15vw,180px));overflow-x:hidden}
-.fmark{margin:0 0 16px;line-height:.8;filter:drop-shadow(0 2px 12px rgba(0,0,0,.55))}
-.fmark span{display:inline-block;font:800 100px/.8 var(--f-d);letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,138,91,.6);background:linear-gradient(100deg,transparent 35%,rgba(255,138,91,.95) 46%,rgba(42,240,207,.9) 54%,transparent 65%) var(--sx,120%) 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+.fmark{margin:0 0 16px;line-height:.8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 2px 8px rgba(0,0,0,.7)) drop-shadow(0 0 3px rgba(0,0,0,.8))}
+.fmark span{display:inline-block;font:800 100px/.8 var(--f-d);letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:2.5px rgba(42,240,207,.95);paint-order:stroke fill;background:linear-gradient(100deg,transparent 35%,rgba(255,138,91,.95) 46%,rgba(42,240,207,.9) 54%,transparent 65%) var(--sx,120%) 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
 .frow{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;color:rgba(244,239,232,.78);text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.85)}
 .frow span,.frow a{white-space:normal}
 .frow b{color:#fff8ef;font-weight:500}
@@ -338,11 +338,12 @@ button{font:inherit}
  .atoz-txt{font-size:14px;line-height:1.25;padding:4px 9px}
  .atoz-to{width:44px}
  .h-row{grid-template-columns:1fr}.hide-s{display:none!important}.cue,.prog{display:none}
- .lede{font-size:15px;line-height:1.34;max-width:none}
+ .lede{font-size:15px;line-height:1.34;max-width:none;padding:10px 12px 12px;background:rgba(10,12,18,.62)}
  .h-meta{font-size:clamp(12px,3.3vw,15px);font-weight:700;letter-spacing:.04em;gap:6px;white-space:normal;padding:6px 8px}
  .h-cta,.h-cta .btn{width:100%}
  .close-cta,.close-act,.close-act .btn{width:100%;max-width:none}
  .close h2{max-width:none;font-size:clamp(32px,9.2vw,44px)}
+ .fmark span{-webkit-text-stroke-width:1.5px}
  .pillars{grid-template-columns:1fr}.note{text-align:left}
  .tag span{font-size:8px;padding:5px 6px;letter-spacing:.1em}
  .h2 sup{top:1em}
