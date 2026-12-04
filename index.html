@@ -304,12 +304,13 @@ button{font:inherit}
 .caret{display:inline-block;width:8px;height:15px;background:var(--peach);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 .caret.free{width:auto;height:auto;background:none;color:var(--peach);margin-left:0;vertical-align:baseline}
 @keyframes blink{50%{opacity:0}}
-.foot{position:relative;z-index:4;background:transparent;padding:0 var(--pad) 18px;border:0;margin-top:calc(-1 * clamp(96px,15vw,180px));overflow-x:hidden}
-.fmark{margin:0 0 16px;line-height:.8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 2px 8px rgba(0,0,0,.7)) drop-shadow(0 0 3px rgba(0,0,0,.8))}
+.foot{position:relative;z-index:4;background:transparent;padding:8px var(--pad) 28px;border:0;margin:0;overflow-x:hidden;width:100%}
+.fmark{margin:0 auto 16px;line-height:.8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 2px 8px rgba(0,0,0,.7)) drop-shadow(0 0 3px rgba(0,0,0,.8))}
 .fmark span{display:inline-block;font:800 100px/.8 var(--f-d);letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:2.5px rgba(42,240,207,.95);paint-order:stroke fill;background:radial-gradient(ellipse 75% 150% at var(--fx,78%) var(--fy,50%),rgba(255,138,91,.95) 0%,rgba(42,240,207,.9) 30%,transparent 62%);-webkit-background-clip:text;background-clip:text}
 .frow{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;color:rgba(244,239,232,.78);text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.85)}
 .frow span,.frow a{white-space:normal}
 .frow b{color:#fff8ef;font-weight:500}
+.ftop{display:block;margin:12px 0 0;text-align:right;color:rgba(244,239,232,.78);text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.85);letter-spacing:.08em}
 .cur{position:fixed;left:0;top:0;z-index:110;pointer-events:none;opacity:0;transition:opacity .4s}
 .cur-vis .cur{opacity:1}
 .cur>div{position:fixed;left:0;top:0;border-radius:50%;will-change:transform}
@@ -333,7 +334,7 @@ button{font:inherit}
 .close-vid{z-index:1}
 .close-poster{z-index:0}
 .close-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,9,.58) 0%,rgba(6,6,9,.28) 36%,rgba(6,6,9,.5) 62%,rgba(6,6,9,.46) 82%,rgba(6,6,9,.35) 100%)}
-.close-inner{position:relative;z-index:3;padding:clamp(40px,7vw,88px) var(--pad) clamp(150px,22vw,250px);max-width:min(1100px,92vw)}
+.close-inner{position:relative;z-index:3;padding:clamp(40px,7vw,88px) var(--pad) clamp(20px,3vw,36px);max-width:min(1100px,92vw)}
 .close h2{font:800 clamp(32px,5.4vw,84px)/.94 var(--f-d);letter-spacing:-.045em;margin:0 0 26px;max-width:18ch;text-wrap:balance;text-shadow:0 2px 24px rgba(6,6,9,.75)}
 .close h2 em{font-style:normal;color:var(--peach);-webkit-text-stroke:2px rgba(42,240,207,.95);paint-order:stroke fill;text-shadow:0 1px 1px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.75),0 0 16px rgba(0,0,0,.85)}
 .close .kick{color:#fff8ef}
@@ -359,7 +360,11 @@ button{font:inherit}
  .close-cta,.close-act,.close-act .btn{width:100%;max-width:none}
  .close h2{max-width:none;font-size:clamp(32px,9.2vw,44px)}
  .close h2 em{-webkit-text-stroke-width:1.25px}
- .fmark span{-webkit-text-stroke-width:1.5px}
+ .foot{padding:4px 0 28px}
+ .fmark{width:92vw;max-width:92vw;margin:0 auto 14px;text-align:center}
+ .fmark span{-webkit-text-stroke:1px rgba(42,240,207,.82)}
+ .frow{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;justify-items:center;text-align:center;max-width:92vw;margin:0 auto;font-size:10.5px;letter-spacing:.06em;line-height:1.35}
+ .ftop{text-align:center;margin:12px auto 0;font-size:11px;letter-spacing:.12em}
  .pillars{grid-template-columns:1fr}.note{text-align:left}
  .tag span{font-size:8px;padding:5px 6px;letter-spacing:.1em}
  .h2 sup{top:1em}
@@ -632,13 +637,13 @@ button{font:inherit}
       </div>
     </div>
   </div>
+  <footer class="foot">
+    <p class="fmark"><span><a href="http://atlbotz.org/">ATLBOTZ.ORG</a></span></p>
+    <div class="frow mono"><span>ATL · 404 / 470 / 678 / 770 / 943 · ONLINE</span><span>Made by humans (and a few bots)</span><span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)</span><span>Drone footage: <a href="https://www.pexels.com/video/drone-shot-of-downtown-atlanta-at-sunrise-33134653/">K</a> / Pexels</span></div>
+    <a class="ftop mono" href="#top">Back to top ↑</a>
+  </footer>
 </section>
 </main>
-
-<footer class="foot">
-  <p class="fmark"><span><a href="http://atlbotz.org/">ATLBOTZ.ORG</a></span></p>
-  <div class="frow mono"><span>ATL · 404 / 470 / 678 / 770 / 943 · ONLINE</span><span>Made by humans (and a few bots)</span><span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)</span><span>Drone footage: <a href="https://www.pexels.com/video/drone-shot-of-downtown-atlanta-at-sunrise-33134653/">K</a> / Pexels</span><a href="#top">Back to top ↑</a></div>
-</footer>
 
 <div class="cur" aria-hidden="true"><div class="c-glow"></div><div class="c-ring"></div><div class="c-dot"></div></div>
 <div class="grain" aria-hidden="true"></div>
@@ -686,8 +691,10 @@ function fitMark(){
   pr.remove();mark.style.fontSize=fs+'px';
   if(!scrDone&&scrT0===null)chs.forEach(o=>o.el.style.opacity=0);
 }
-const fm=$('.fmark span');let fmx=.78,fmy=.5;
-function fitFoot(){fm.style.fontSize='100px';fm.style.fontSize=100*(fm.parentElement.clientWidth/fm.getBoundingClientRect().width)*.99+'px'}
+const fm=$('.fmark span');let fmx=.78,fmy=.5,fInView=false,fNudge=null;
+function fitFoot(){if(!fm)return;fm.style.fontSize='100px';fm.style.fontSize=100*(fm.parentElement.clientWidth/fm.getBoundingClientRect().width)*.99+'px'}
+if(fm&&'IntersectionObserver'in window){const fio=new IntersectionObserver(ents=>{ents.forEach(e=>{fInView=e.isIntersecting})},{threshold:.15});fio.observe(fm.closest('.foot')||fm)}
+D.addEventListener('touchmove',e=>{if(!fm||RM||STATIC)return;const t=e.touches&&e.touches[0];if(!t)return;const fr=fm.getBoundingClientRect();if(fr.bottom<0||fr.top>innerHeight||fr.width<=0)return;fNudge={x:Math.max(0,Math.min(1,(t.clientX-fr.left)/Math.max(1,fr.width))),y:Math.max(0,Math.min(1,(t.clientY-fr.top)/Math.max(1,fr.height))),until:clock+1.2}},{passive:true})
 
 const LINE=1/3,words=[];
 function wrapWords(root){const walk=n=>{if(n.nodeType===3){const parts=n.textContent.split(/(\s+)/);if(!parts.some(p=>p&&!/^\s+$/.test(p)))return;const fr=D.createDocumentFragment(),hl=!!(n.parentElement&&n.parentElement.closest&&n.parentElement.closest('.hl'));parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(D.createTextNode(p));return}const s=D.createElement('span');s.className='w'+(hl?' hl':'');s.textContent=p;fr.appendChild(s);words.push(s)});n.replaceWith(fr)}else if(n.nodeType===1&&!n.classList.contains('w')){[...n.childNodes].forEach(walk)}};[...root.childNodes].forEach(walk)}
@@ -698,6 +705,7 @@ const measureMq=()=>mqs.forEach(m=>m.w=m.el.scrollWidth/2);
 const TAGS=[
   {k:'equitable',t:'Equitable Building',s:'Equitable',h:'453 ft',y:'1968',c:'Atlanta\'s first International-style office tower. The EQUITABLE letters came down in 2017 for Georgia\'s Own.',l:86,lm:72,ph:1,nx:0.128,ny:0.36,layer:'far'},
   {k:'gp',t:'Georgia-Pacific Tower',s:'Georgia-Pacific',h:'697 ft',y:'1981',c:'Pink-granite headquarters, by Skidmore, Owings & Merrill.',l:90,lm:80,ph:1,nx:0.168,ny:0.30,layer:'far'},
+  {k:'gpc',t:'Georgia Power Headquarters',s:'Georgia Power',h:'299 ft',y:'1981',c:'Locals call it the Leaning Tower of Power — each south floor steps out 15 inches so the glass shades itself.',l:84,lm:72,ph:1,nx:0.223,ny:0.408,layer:'far'},
   {k:'peachtree191',t:'191 Peachtree Tower',s:'191 Peachtree',h:'770 ft',y:'1990',c:'Philip Johnson\'s postmodern landmark, capped with twin classical crowns.',l:96,lm:88,ph:1,nx:0.345,ny:0.25,layer:'far'},
   {k:'westin',t:'Westin Peachtree Plaza',s:'Westin',h:'723 ft',y:'1976',c:'John Portman\'s glass cylinder. The Sun Dial still turns on top — the highest public view in the city.',l:92,lm:84,ph:1,nx:0.41,ny:0.28,layer:'towers'},
   {k:'pcc',t:'Peachtree Center',s:'Peachtree Center',h:'From 1965',y:'',c:'John Portman\'s skybridge city: offices, the mart and the downtown hotels, all linked above the street.',l:88,lm:80,ph:1,nx:0.625,ny:0.38,layer:'towers'},
@@ -920,7 +928,7 @@ function tick(dt){
   if(ring)ring.style.transform=`translate(-50%,-50%) rotate(${(clock*5)%360}deg)`;
   for(const m of mags){const r=m.el.getBoundingClientRect();const cx=r.left+r.width/2-m.x,cy=r.top+r.height/2-m.y,dx=mx-cx,dy=my-cy;const R=Math.max(r.width,r.height)*.75+50;const on=pin&&FINE&&!RM&&Math.hypot(dx,dy)<R;m.x=damp(m.x,on?dx*.3:0,9,dt);m.y=damp(m.y,on?dy*.4:0,9,dt);m.el.style.transform=Math.abs(m.x)+Math.abs(m.y)<.05?'':`translate3d(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px,0)`;if(m.inner)m.inner.style.transform=`translate3d(${(m.x*.22).toFixed(2)}px,${(m.y*.22).toFixed(2)}px,0)`}
   {const o=revs.find(r=>r.el===tbox);if(o&&o.t0!==null){const n=RM||STATIC?termTotal:termCharsAt(clock-o.t0-1.0);if(n!==termN){termN=n;renderTerm(n)}}}
-  if(fm){if(RM||STATIC){fm.style.setProperty('--fx','42%');fm.style.setProperty('--fy','50%')}else{const fr=fm.getBoundingClientRect();const cr=closeSec?closeSec.getBoundingClientRect():fr;const tall=Math.max(1,(cr.bottom-cr.top)+vh*.2);const prog=Math.max(0,Math.min(1,(vh*.9-cr.top)/tall));const over=pin&&cr.bottom>0&&cr.top<vh&&mx>=cr.left&&mx<=cr.right&&my>=cr.top&&my<=cr.bottom;let tx,ty;if(FINE&&over&&fr.width>0){tx=Math.max(0,Math.min(1,(mx-fr.left)/Math.max(1,fr.width)));ty=Math.max(0,Math.min(1,(my-fr.top)/Math.max(1,fr.height)))}else{tx=.18+prog*.64;ty=.42+prog*.2}fmx=damp(fmx,tx,7,dt);fmy=damp(fmy,ty,7,dt);fm.style.setProperty('--fx',(fmx*100).toFixed(1)+'%');fm.style.setProperty('--fy',(fmy*100).toFixed(1)+'%')}}
+  if(fm){if(RM||STATIC){fm.style.setProperty('--fx','42%');fm.style.setProperty('--fy','50%')}else{const fr=fm.getBoundingClientRect();const cr=closeSec?closeSec.getBoundingClientRect():fr;const tall=Math.max(1,(cr.bottom-cr.top)+vh*.2);const prog=Math.max(0,Math.min(1,(vh*.9-cr.top)/tall));const over=pin&&cr.bottom>0&&cr.top<vh&&mx>=cr.left&&mx<=cr.right&&my>=cr.top&&my<=cr.bottom;let tx,ty;if(FINE&&over&&fr.width>0){tx=Math.max(0,Math.min(1,(mx-fr.left)/Math.max(1,fr.width)));ty=Math.max(0,Math.min(1,(my-fr.top)/Math.max(1,fr.height)))}else if(!FINE&&fInView){if(fNudge&&clock<fNudge.until){tx=fNudge.x;ty=fNudge.y}else{const sw=.5-.5*Math.cos((clock/5)*Math.PI*2);tx=.06+sw*.88;ty=.5}}else{tx=.18+prog*.64;ty=.42+prog*.2}fmx=damp(fmx,tx,7,dt);fmy=damp(fmy,ty,7,dt);fm.style.setProperty('--fx',(fmx*100).toFixed(1)+'%');fm.style.setProperty('--fy',(fmy*100).toFixed(1)+'%')}}
   if(FINE&&!RM){cur.x=damp(cur.x,mx,40,dt);cur.y=damp(cur.y,my,40,dt);cur.rx=damp(cur.rx,mx,13,dt);cur.ry=damp(cur.ry,my,13,dt);cur.gx=damp(cur.gx,mx,5,dt);cur.gy=damp(cur.gy,my,5,dt);
     const ts=hovEl?(hovEl.classList.contains('card')?2.4:hovEl.tagName==='INPUT'?.6:1.7):1;cur.s=damp(cur.s,ts,10,dt);
     curDot.style.transform=`translate3d(${cur.x}px,${cur.y}px,0)`;curRing.style.transform=`translate3d(${cur.rx}px,${cur.ry}px,0) scale(${cur.s.toFixed(3)})`;curGlow.style.transform=`translate3d(${cur.gx}px,${cur.gy}px,0)`}
