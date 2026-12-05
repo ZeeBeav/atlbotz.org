@@ -513,7 +513,8 @@ html[data-theme="light"] .menu-btn:hover,html[data-theme="light"] .menu-btn:focu
 <nav class="phone-menu" id="phoneMenu" aria-label="Chapters" hidden>
   <a class="m-bubble m-rsvp" href="http://atlbotz.org/rsvp/" target="_blank" rel="noopener" style="--i:0"><span>RSVP</span></a>
   <!-- <a class="m-bubble" href="#top" style="--i:1"><span><b>(00)</b> Atlanta · metro-wide · online</span></a> -->
-  <a class="m-bubble" href="#top" style="--i:1"><span><b>(00)</b> ATL Metro</span></a>
+  <!-- <a class="m-bubble" href="#top" style="--i:1"><span><b>(00)</b> ATL Metro</span></a> -->
+  <a class="m-bubble" href="#ch00" style="--i:1"><span><b>(00)</b> ATL Metro</span></a>
   <a class="m-bubble" href="#about" style="--i:2"><span><b>(01)</b> What this is</span></a>
   <!-- <a class="m-bubble" href="#show" style="--i:3"><span><b>(02)</b> The first gathering</span></a> -->
   <a class="m-bubble" href="#show" style="--i:3"><span><b>(02)</b> 1st Meet up</span></a>
@@ -598,7 +599,8 @@ html[data-theme="light"] .menu-btn:hover,html[data-theme="light"] .menu-btn:focu
     <div class="h-b" aria-hidden="true">
       <span class="hwat" aria-hidden="true">00</span>
       <!-- <p class="kick mono"><b>(00)</b> Atlanta · metro-wide · online</p> -->
-      <p class="kick mono"><b>(00)</b> ATL Metro</p>
+      <!-- <p class="kick mono"><b>(00)</b> ATL Metro</p> -->
+      <p class="kick mono" id="ch00"><b>(00)</b> ATL Metro</p>
       <p class="sb"><span>Online.</span></p>
       <p class="sb"><span>Every other week.</span></p>
       <p class="sb"><span>Built in the <em>A!</em></span></p>
@@ -761,7 +763,25 @@ function setMenu(on){on=!!on;if(!MOB())on=false;H.classList.toggle('menu-on',on)
 if(menuBtn)menuBtn.addEventListener('click',e=>{e.stopPropagation();setMenu(!H.classList.contains('menu-on'))});
 D.addEventListener('click',e=>{if(!H.classList.contains('menu-on'))return;if(e.target.closest&&(e.target.closest('#phoneMenu')||e.target.closest('#menuBtn')))return;setMenu(false)});
 D.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-if(phoneMenu)phoneMenu.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const hash=a.getAttribute('href')||'';if(hash.charAt(0)==='#'){e.preventDefault();setMenu(false);const t=hash==='#top'?H:$(hash);if(t){const top=hash==='#top'?0:(t.getBoundingClientRect().top+scrollY);window.scrollTo({top,behavior:RM?'auto':'smooth'})}}else setMenu(false)});
+function scrollMenu(hash){
+  const hero=$('.hero'), nav=$('.nav'), navH=nav?nav.getBoundingClientRect().height:0, ease=RM?'auto':'smooth';
+  let y=0;
+  if(hash==='#ch00'){
+    if(hero && hero.offsetHeight>innerHeight+8){
+      const span=hero.offsetHeight-innerHeight;
+      const heroTop=hero.getBoundingClientRect().top+scrollY;
+      y=heroTop+span*0.72;
+    }else y=0;
+  }else if(hash==='#top'){y=0;}
+  else{
+    const t=$(hash); if(!t)return;
+    const pin=(t.querySelector&&t.querySelector('.kick'))||t;
+    y=pin.getBoundingClientRect().top+scrollY-navH-12;
+  }
+  window.scrollTo({top:Math.max(0,y),behavior:ease});
+}
+if(phoneMenu)phoneMenu.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const hash=a.getAttribute('href')||'';if(hash.charAt(0)==='#'){e.preventDefault();setMenu(false);scrollMenu(hash)}else setMenu(false)});
+/* if(phoneMenu)phoneMenu.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const hash=a.getAttribute('href')||'';if(hash.charAt(0)==='#'){e.preventDefault();setMenu(false);const t=hash==='#top'?H:$(hash);if(t){const top=hash==='#top'?0:(t.getBoundingClientRect().top+scrollY);window.scrollTo({top,behavior:RM?'auto':'smooth'})}}else setMenu(false)}); */
 addEventListener('resize',()=>{if(!MOB()&&H.classList.contains('menu-on'))setMenu(false)},{passive:true});
 
 function applyTheme(t,persist){const mode=t==='light'?'light':'dark';H.setAttribute('data-theme',mode);H.style.colorScheme=mode;try{if(persist)localStorage.setItem(themeKey,mode)}catch(e){}if(themeMeta)themeMeta.setAttribute('content',mode==='light'?'#f3ebe0':'#060609');if(themeBtn){const light=mode==='light';themeBtn.setAttribute('aria-pressed',light?'true':'false');themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme')}}
